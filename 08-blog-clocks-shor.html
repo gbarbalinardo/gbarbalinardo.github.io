@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Clocks That Repeat, and Clocks That Talk</title>
+
+    <meta name="description"
+          content="From Shor's quantum factoring interferometer to interacting attention flows in transformers and involutive slicing trees: two other ways to read clocks.">
+    <meta itemprop="name" content="Clocks That Repeat, and Clocks That Talk">
+    <meta itemprop="description"
+          content="From Shor's quantum factoring interferometer to interacting attention flows in transformers and involutive slicing trees: two other ways to read clocks.">
+    <meta itemprop="image" content="https://giuseppe.barbalinardo.com/img/note/primes/zeros.png">
+    <meta property="og:url" content="https://giuseppe.barbalinardo.com/08-blog-clocks-shor.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Clocks That Repeat, and Clocks That Talk">
+    <meta property="og:description"
+          content="From Shor's quantum factoring interferometer to interacting attention flows in transformers and involutive slicing trees: two other ways to read clocks.">
+    <meta property="og:image" content="https://giuseppe.barbalinardo.com/img/note/primes/zeros.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Clocks That Repeat, and Clocks That Talk">
+    <meta name="twitter:description"
+          content="From Shor's quantum factoring interferometer to interacting attention flows in transformers and involutive slicing trees: two other ways to read clocks.">
+    <meta name="twitter:image" content="https://giuseppe.barbalinardo.com/img/note/primes/zeros.png">
+
+    <meta name="keywords"
+          content="Giuseppe Barbalinardo, Prime Numbers, Prime Zeta Function, Mathematics, Statistical Mechanics, Number Theory, OEIS, Riemann Zeta, Attention, Shor">
+
+	<!-- Favicon -->
+	<link href="img/site/favicon.ico" rel="shortcut icon"/>
+
+	<!-- Stylesheets -->
+	<link rel="stylesheet" href="css/bootstrap.min.css"/>
+	<link rel="stylesheet" href="css/font-awesome.min.css"/>
+	<link rel="stylesheet" href="css/magnific-popup.css"/>
+	<link rel="stylesheet" href="css/owl.carousel.css"/>
+	<link rel="stylesheet" href="css/animate.min.css"/>
+	<link rel="stylesheet" href="css/style.css"/>
+
+	<style>
+		.fig { margin: 34px auto; max-width: 740px; }
+		.fig img, .fig canvas { display: block; width: 100%; height: auto; margin: 0 auto; border: 1px solid #E4E0D6; border-radius: 4px; background: #FBFAF7; }
+		.fig-cap { font-size: 13.5px; line-height: 1.55; color: #6B6B6B; margin-top: 10px; text-align: left; }
+		.fig-cap .fig-n { color: #1A1A1A; font-weight: 600; }
+		.fig-cap .fig-live { color: #9E2B25; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 4px 0 2px; }
+		.fig-cap a { color: #6B6B6B; text-decoration: underline; }
+		.fig-cap .katex { font-size: 1.04em; }
+		.fold { margin: 26px 0; padding: 4px 18px; border: 1px solid #E4E0D6; border-radius: 4px; background: #FBFAF7; }
+		.fold summary { cursor: pointer; padding: 8px 0; font-weight: 600; color: #1A1A1A; }
+		.fold[open] summary { border-bottom: 1px solid #E4E0D6; margin-bottom: 14px; }
+		.anim-controls label { font-weight: 400; margin: 0; display: inline-flex; align-items: center; gap: 6px; }
+		.anim-controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 8px; font-size: 13px; color: #6B6B6B; flex-wrap: wrap; }
+		.anim-controls input[type=range] { width: 200px; accent-color: #9E2B25; }
+		.anim-controls button { font-size: 12px; border: 1px solid #DAD6CC; background: #FBFAF7; border-radius: 3px; padding: 3px 10px; cursor: pointer; color: #1A1A1A; }
+		.anim-controls output { color: #1A1A1A; font-variant-numeric: tabular-nums; }
+	</style>
+
+	<!--[if lt IE 9]>
+	  <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+	  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+	<![endif]-->
+
+	<!-- KaTeX for LaTeX math -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+		onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}]});"></script>
+</head>
+<body>
+
+	<!-- ==== Preloader Start ==== -->
+	<div id="preloader">
+		<div class="pre-container">
+			<div class="spinner">
+				<div class="bounce1"></div>
+				<div class="bounce2"></div>
+				<div class="bounce3"></div>
+			</div>
+		</div>
+	</div>
+	<!-- ==== Preloader End ==== -->
+
+	<!-- ==== Left Bar Start ==== -->
+	<div class="left-bar">
+		<div class="logo">
+			<h2>G</h2>
+		</div>
+		<div class="social">
+			<div>
+				<a href="https://www.linkedin.com/in/giuseppe-barbalinardo-phd-887a3586/"><i class="fa fa-linkedin"></i></a>
+				<a href="https://github.com/gbarbalinardo"><i class="fa fa-github"></i></a>
+				<a href="https://scholar.google.com/citations?user=moQOCykAAAAJ&hl=en"><i class="fa fa-university"></i></a>
+			</div>
+		</div>
+		<div class="nav-switch">
+			<span class="bar-one"></span>
+			<span class="bar-two"></span>
+			<span class="bar-three"></span>
+		</div>
+	</div>
+
+	<!-- ==== Nav Menu Start ==== -->
+	<nav class="mainmenu">
+		<ul class="menu-list">
+			<li><a href="index.html#home">Home</a></li>
+			<li><a href="index.html#about">About</a></li>
+			<li><a href="index.html#skills">Skills</a></li>
+			<li><a href="index.html#portfolio">Portfolio</a></li>
+			<li><a href="index.html#blog">Research</a></li>
+			<li><a href="index.html#contact">Contact</a></li>
+		</ul>
+	</nav>
+	<!-- ==== Nav Menu End ==== -->
+
+	<header class="header-section">
+		<div class="header-wrap">
+			<h2 class="page-title">Clocks That Repeat,</h2>
+			<h2 class="page-title">and Clocks That Talk</h2>
+			<div class="header-nav">
+				<a href="index.html"><i class="fa fa-home"></i> Home</a>
+			</div>
+		</div>
+	</header>
+
+	<!-- ==== Main Section Start ==== -->
+	<main class="main-section spad">
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-12 single-page">
+					<article class="post-single">
+						<header class="entry-header">
+							<!-- .entry-meta -->
+							<div class="entry-meta">
+								<span class="entry-date">December 3, 2026</span>
+								<span class="cat-links"><a href="#">Giuseppe Barbalinardo</a></span>
+							</div>
+						</header>
+						<!-- .blog-content -->
+						<div class="entry-content">
+
+							<p>In the previous essay, we took the toolkit of equilibrium statistical mechanics (partition functions, Bose gases of harmonic modes, cubic-vertex trees, and thermal survival amplitudes) to the prime numbers. Because $\log 2, \log 3, \log 5, \ldots$ satisfy no whole-number relations, their turning arrows equidistribute ergodically like an incommensurate spectrum, scattering the complex-temperature branch points of $P(s) = \tfrac14$ across a band while yielding an exact statistical density formula.</p>
+
+							<p>From a physicist's point of view, two natural knobs control what happens next. First, replace incommensurable mode frequencies with commensurable modular clocks that <em>do</em> share a finite period: instead of ergodic phase averaging, waves lock constructively by interference, which is the engine of Shor's quantum factoring algorithm. Second, turn on mode-to-mode coupling so the clocks <em>talk</em> to one another through a softmax interaction across layers: independent quasi-periodic motion gives way to collective synchronization and clustering, the statistical mechanics of interacting particles running inside deep transformers. Together with a geometric postscript on two-dimensional slicing trees, these are the two other regimes of a shop of clocks.</p>
+
+							<h2 style="margin-bottom: 20px;">Encryption on the logarithmic ruler</h2>
+
+							<p>In RSA encryption, you choose two large prime numbers $p$ and $q$, keep them secret, and publish their product $N = pq$. Anyone can lock a message using $N$ (along with a public exponent), while unlocking it uses private information derived from $p$ and $q$. On the logarithmic ruler from the previous post, multiplying $p$ by $q$ lays two sticks of lengths $\log p$ and $\log q$ end to end to reach $\log N$. Breaking the key by factoring means seeing only the far end of the combined bar and locating the hidden joint between the two sticks (Figure 1). For $N = 15$, trying every candidate joint takes a blink. In a real RSA-2048 key, each prime has roughly 300 decimal digits, and no known classical algorithm finds the joint in practical time. (To be exact, nobody has proved that breaking RSA is strictly equivalent to factoring $N$, only that factoring $N$ is enough to break it.)</p>
+
+							<figure class="fig">
+								<img src="img/note/primes/key.svg" alt="A logarithmic ruler from 1 to 20. Top: sticks of length log 3 and log 5 laid end to end reach the mark 15. Bottom: a blank bar from 1 to 15 with every possible joint marked and the two lengths unknown." width="740" height="300" loading="lazy">
+								<figcaption class="fig-cap"><span class="fig-n">Figure 1.</span> A key on the logarithmic ruler. Top: multiplying 3 by 5 lays sticks of length $\log 3$ and $\log 5$ end to end to reach 15. Bottom: the published product shows only the total length; factoring means locating the hidden joint.</figcaption>
+							</figure>
+
+							<h2 style="margin-bottom: 20px;">Shor's algorithm: reading clocks that repeat</h2>
+
+							<p>Peter Shor's 1994 quantum algorithm locates the joint without searching candidate divisors, turning factoring into a question of rhythm. Pick a base $a$ sharing no factor with $N$ (otherwise $\gcd(a, N)$ already hands you a factor) and list the remainders $a, a^2, a^3, \ldots \pmod N$. Because there are finitely many remainders, the sequence repeats with a smallest period $r$. A classical computer finds $r$ only by stepping through exponentially many powers; a quantum computer extracts $r$ as a frequency through interference.</p>
+
+							<p>Take $N = 15$ (30 with its trivial factor 2 removed) and pick base $a = 2$. The powers modulo 15 run $2, 4, 8, 1, 2, 4, 8, 1, \ldots$, repeating with period $r = 4$. The Chinese remainder labels from the wine riddle show where that period comes from. Write each remainder modulo 15 as the pair of its remainders modulo 3 and modulo 5:</p>
+
+							<table style="margin: 18px auto; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums;">
+								<tr style="border-bottom: 1px solid #DAD6CC; color: #6B6B6B;"><th style="padding: 4px 16px; font-weight: normal; text-align: right;">step $x$</th><th style="padding: 4px 16px; font-weight: normal; text-align: right;">$2^x \bmod 15$</th><th style="padding: 4px 16px; font-weight: normal; text-align: right;">$\bmod 3$</th><th style="padding: 4px 16px; font-weight: normal; text-align: right;">$\bmod 5$</th></tr>
+								<tr><td style="padding: 5px 16px; text-align: right;">1</td><td style="padding: 5px 16px; text-align: right;">2</td><td style="padding: 5px 16px; text-align: right;">2</td><td style="padding: 5px 16px; text-align: right;">2</td></tr>
+								<tr><td style="padding: 5px 16px; text-align: right;">2</td><td style="padding: 5px 16px; text-align: right;">4</td><td style="padding: 5px 16px; text-align: right;">1</td><td style="padding: 5px 16px; text-align: right;">4</td></tr>
+								<tr><td style="padding: 5px 16px; text-align: right;">3</td><td style="padding: 5px 16px; text-align: right;">8</td><td style="padding: 5px 16px; text-align: right;">2</td><td style="padding: 5px 16px; text-align: right;">3</td></tr>
+								<tr><td style="padding: 5px 16px; text-align: right;">4</td><td style="padding: 5px 16px; text-align: right;">1</td><td style="padding: 5px 16px; text-align: right;">1</td><td style="padding: 5px 16px; text-align: right;">1</td></tr>
+							</table>
+
+							<p>The mod-3 clock repeats every 2 steps and the mod-5 clock every 4 steps, completely independently. Inside multiplication modulo 15 run two smaller clocks, and the full period $r = 4$ is the least common multiple of their periods, the first tick where both clocks return to 1 together.</p>
+
+							<p>Now hand the period-finding step to a quantum register. Eleven qubits hold one complex amplitude (an arrow) for each of $Q = 2^{11} = 2048$ ticks $x = 0, 1, \ldots, Q - 1$, initialized in an equal superposition. In a single coherent pass the machine computes $a^x \bmod N$ into a second register, entangling each tick $x$ with its remainder. Measuring the remainder register collapses the tick register onto only those $x$ sharing the observed remainder (say 2), leaving a periodic comb spaced exactly $r$ ticks apart: $x = 1, 5, 9, \ldots$.</p>
+
+							<p>Next comes the quantum Fourier transform (QFT), an interferometer over the tick register. For each candidate output frequency $k \in \{0, \ldots, Q - 1\}$, the QFT sums one arrow per surviving tooth of the comb, rotating each successive arrow by $kr/Q$ of a full turn. By Feynman's rule, the probability of observing frequency $k$ is the squared length of the chained arrows. When $k$ is a multiple of $Q/r$, every step is a whole number of full turns: the arrows line up head to tail, the chain runs straight across the plane, and a sharp probability peak stands up. Everywhere else the chain curls into a polygon and cancels.</p>
+
+							<figure class="fig">
+								<canvas id="animShor" class="anim-canvas" width="740" height="300"></canvas>
+								<div class="anim-controls">
+									<label>frequency k <input id="shorK" type="range" min="0" max="255" step="0.25" value="0"></label>
+									<output id="shorKv">k = 0</output>
+									<button id="shorP" type="button">pause sweep</button>
+								</div>
+								<figcaption class="fig-cap"><span class="fig-n">Figure 2.</span> <span class="fig-live">live</span> The quantum Fourier transform as a chain of arrows. At multiples of $Q/r$ the arrows align, the chain stretches straight, and a peak stands in the spectrum; elsewhere the chain closes and cancels. Shown for $r = 4$ (the $N = 15$ example) with $Q = 256$ for visual clarity; the numerical runs below use $Q = 2048$.</figcaption>
+								<noscript><div class="fig-cap">This figure is interactive; enable JavaScript to run it.</div></noscript>
+							</figure>
+
+							<p>In my $Q = 2048$ simulation for $N = 15, a = 2$, four peaks stand at $k = 0, 512, 1024, 1536$, each carrying exact probability 0.25. Just as in cold softmax and prime-hand dominance, one aligned configuration overwhelms every canceled rival.</p>
+
+							<p>Measuring a lucky peak such as $k = 512$ gives the fraction $k/Q = 512/2048 = 1/4$, whose denominator recovers $r = 4$ (for general $r$ not dividing $Q$, continued fractions extract $r$ from the nearest convergent to $k/Q$). Everything after that is classical arithmetic. Because $2^4 \equiv 1 \pmod{15}$ and $r = 4$ is even, $N = 15$ divides $2^4 - 1 = (2^2 - 1)(2^2 + 1) = 3 \times 5$. Computing Euclidean greatest common divisors, $\gcd(3, 15) = 3$ and $\gcd(5, 15) = 5$, delivers the secret prime factors. The exact same gcd that ruled my grandfather's 8-5-3 wine pouring certifies the quantum output.</p>
+
+							<p>The remainder table also clarifies both failure modes of the classical post-processing. At half-period $x = r/2 = 2$, $2^2 = 4 \equiv 1 \pmod 3$ while $2^2 = 4 \equiv -1 \pmod 5$: the two prime clocks are caught out of step, so $2^2 - 1$ is divisible by 3 but not by 5. Two things can spoil that split, requiring a fresh random base $a$: either the period $r$ comes out odd (so there is no integer half-period $r/2$ at all), or $r$ is even yet $a^{r/2} \equiv -1 \pmod N$, meaning both prime clocks sit at $-1$ simultaneously (as happens for $N = 15, a = 14$, where $r = 2$ and $14^1 \equiv -1$). For any composite odd $N$ with at least two distinct prime factors, at least half of all coprime bases $a$ avoid both traps.</p>
+
+							<p>Even the periodic structure of Shor's clocks sits next door to Euler's product. For $N = pq$ (with distinct primes $p$ and $q$), the order $r$ of any coprime base always divides Euler's totient $\varphi(N) = (p - 1)(q - 1) = N(1 - 1/p)(1 - 1/q)$: the inverted Euler factors of $\zeta(1)$, kept for the primes dividing $N$, multiplying because divisibility by $p$ and divisibility by $q$ are independent. For $N = 15$, $\varphi(15) = 15 \cdot \tfrac23 \cdot \tfrac45 = 8$, and $r = 4$ divides 8. Zeta's clocks and Shor's clocks run on the same prime independence and diverge on commensurability: the prime frequencies $\log p$ have no common multiple so $P(\sigma + it)$ never repeats, whereas Shor's finite modular clocks share a finite least common multiple $r$ that interference can lock onto. (Dirichlet fused both kinds of clock in 1837 in his $L$-functions, twisting $n^{-s}$ by periodic modular characters; those are the functions covered by the generalized Riemann hypothesis.)</p>
+
+							<p>Stepping up to $N = 21$ with $a = 2$ shows how finite-grid leakage behaves. Here $r = 6$, which does not divide $Q = 2048$. The target peaks sit at multiples of $2048/6 \approx 341.33$: only $k = 0$ and $k = 1024$ hit integer grid points (each with probability 0.167), while the four off-grid peaks smear across neighboring bins (peak height 0.114). Worse, my first simulated draw landed on the sharp peak $k = 1024$, where $1024/2048$ reduces to $1/2$ instead of $3/6$ because numerator 3 and period 6 share a common factor. Even that reduced guess $r' = 2$ happened to surrender $\gcd(2^1 + 1, 21) = 3$, though in general one simply re-runs.</p>
+
+							<p>Real hardware remains far behind simulation. Physical quantum processors have run simplified, compiled versions of Shor's circuit on tiny composites like 15 and 21, often relying on partial knowledge of the answer, and today's devices hold on the order of a thousand noisy physical qubits. Resource estimates for factoring RSA-2048 have dropped dramatically, from roughly 20 million noisy qubits over eight hours (Gidney and Ekerå, 2019) to under one million noisy qubits over roughly a week (Gidney, 2025), yet fault-tolerant machines at that scale remain years away.</p>
+
+							<h2 style="margin-bottom: 20px;">Attention in motion: clocks that talk to each other</h2>
+
+							<p>The prime hands of $P(s) - \tfrac14$ rotate completely independently: the 2-hand never pulls on the 3-hand, which is why the branch-point statistics stay quasi-periodic and analytically tractable. Now contrast that with what happens when you apply transformer attention layer after layer.</p>
+
+							<p>Treat network depth as continuous time and represent each token as a point on a sphere (or, in a two-dimensional toy model, on a circle). At every layer, each token shifts slightly toward the softmax-weighted average of all tokens, with inverse temperature $\beta$ setting selectivity: small $\beta$ averages broadly across the whole circle, while large $\beta$ attends tightly to nearest neighbors. Under these coupled flow equations, initially nearly evenly spaced tokens spontaneously cluster. In a 24-token simulation on the circle (starting from evenly spaced angles with small random jitter), by depth 20 the tokens collapse into 1 cluster at $\beta = 0.5$, 2 clusters at $\beta = 2$, and typically 4 clusters at $\beta = 9$. Wait long enough and even cold factions eventually coalesce into a single cluster, but higher $\beta$ creates long-lived metastable plateaus.</p>
+
+							<figure class="fig">
+								<canvas id="animFlow" class="anim-canvas" width="740" height="300"></canvas>
+								<div class="anim-controls">
+									<label>&beta; <input id="flowB" type="range" min="0.5" max="9" step="0.1" value="2"></label>
+									<output id="flowBv">&beta; = 2.0</output>
+									<output id="flowT">depth = 0</output>
+									<output id="flowC">clusters: 1</output>
+									<button id="flowR" type="button">restart</button>
+									<button id="flowP" type="button">pause</button>
+								</div>
+								<figcaption class="fig-cap"><span class="fig-n">Figure 3.</span> <span class="fig-live">live</span> Tokens as interacting particles on a circle, with layer depth as time. Each dot drifts toward the softmax-weighted average of all dots. Small $\beta$ (hot attention) collapses everyone rapidly into one cluster; large $\beta$ (cold attention) freezes metastable factions that merge only slowly.</figcaption>
+								<noscript><div class="fig-cap">This figure is interactive; enable JavaScript to run it.</div></noscript>
+							</figure>
+
+							<p>Mathematicians (notably Geshkovski, Letrouit, Polyanskiy, and Rigollet) have formalized self-attention in exactly this way, as an interacting particle system closely related to the Kuramoto model of coupled oscillators. Putting that system beside the prime clock shop makes the physical divide unmistakable. Uncoupled clocks with incommensurable speeds equidistribute smoothly without ever syncing; modular clocks with commensurable speeds sync cleanly into sharp interference peaks; and softmax-coupled clocks pull each other into collective clusters.</p>
+
+							<h2 style="margin-bottom: 20px;">A geometric postscript: slicing history without infinite loops</h2>
+
+							<p>In the first essay we briefly met two-dimensional rectangular assemblies: boxes $(r, c)_n$ of area $n = rc$, joined horizontally by $+$ when heights match, and rotated by an axis transposition $T$ swapping rows and columns, $(r, c)_n^T = (c, r)_n$. Using only $+$ and $T$, vertical stacking is derived as $(A^T + B^T)^T$, and four unequal blocks build $(5, 6)_{30}$ via</p>
+
+							<p style="text-align:center; margin:16px 0;">$$\Bigl(\bigl((2, 3)_6^T + (3, 4)_{12}\bigr)^T + \bigl((2, 1)_2 + (2, 5)_{10}\bigr)^T\Bigr)^T = (3 + 2, 6)_{30} = (5, 6)_{30}.$$</p>
+
+							<p>Look closely at what happens if you try to assign every construction history an integer address, just as we counted multiplication trees $g_T(n)$. Consider three strips of height 3: $A = (3, 1)_3$, $B = (3, 2)_6$, and $C = (3, 3)_9$. Both $(A + B) + C$ and $A + (B + C)$ produce the exact same finished $3 \times 6$ rectangle with identical cells and identical vertical seams. Even inspecting every tile of the finished drawing cannot distinguish them. Yet the first assembly built an intermediate $3 \times 3$ block of area 9, while the second built an intermediate $3 \times 5$ block of area 15. A slicing tree records that difference and can assign them separate addresses.</p>
+
+							<p>Meanwhile, the transpose involution $(A^T)^T = A$ acts as the exact boundary between finite and infinite degeneracy. Without cancellation, wrapping any block in $TT$ generates infinitely many histories of the same area. With $(A^T)^T = A$, outer pairs cancel:</p>
+
+							<p style="text-align:center; margin:16px 0;">$$(A^T + B)^{TT} = A^T + B,$$</p>
+
+							<p>while the inner swap on $A$ stays visible because it was required before the join. Because every join strictly increases area and every subassembly carries at most one uncancelled outer swap, every area $n$ admits only finitely many reduced slicing histories. Just like the four corners of our multiplication square, choosing which moves cancel (consecutive transpositions, reassociations, or mirror flips) defines a clean lattice of geometric entropies, bridging multiplicative factorizations with additive joins.</p>
+
+							<p><em>Companion to <a href="06-blog-primes.html">The Riemann Hypothesis and a Function Whose Zeros Scatter</a>. Full paper: <a href="https://doi.org/10.5281/zenodo.21252898">Prime-Leaf Tree Theory</a>. Code and data: <a href="https://github.com/gbarbalinardo/primeleaf">github.com/gbarbalinardo/primeleaf</a>.</em></p>
+
+							<!-- Optional closing line; uncomment to use:
+							<p><em>This work, paper included, was developed with multiple AI systems; how that workflow works is a story for a future post.</em></p>
+							-->
+
+						</div>
+					</article>
+				</div>
+			</div>
+		</div>
+
+	</main>
+	<!-- ==== Main Section End ==== -->
+
+	<!-- ==== Footer Section Start ==== -->
+	<footer class="footer-section spad">
+		<p>All rights reserved &copy; Giuseppe Barbalinardo, 2026</p>
+	</footer>
+	<!-- ==== Footer Section End ==== -->
+
+	<!-- ==== Jquery & Scripts==== -->
+	<script src="js/jquery-2.1.4.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/imagesloaded.pkgd.min.js"></script>
+	<script src="js/isotope.pkgd.min.js"></script>
+	<script src="js/magnific-popup.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/jquery.nav.js"></script>
+	<script src="js/wow.min.js"></script>
+	<script src="js/scripts.js"></script>
+
+	<!-- ==== Article animations (self-contained, no dependencies) ==== -->
+	<script>
+	(function () {
+		var WINE = '#9E2B25', BLUE = '#2B5D96', INK = '#1A1A1A', MID = '#6B6B6B', RULE = '#DAD6CC', FAINT = '#B8B4AC';
+		var PRIME = { 2: WINE, 3: BLUE, 5: '#2E6E3A', 7: '#B8860B' };
+		var FF = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+		var ctx2d = function (cv) {
+			var w = cv.width, h = cv.height, r = Math.min(2, window.devicePixelRatio || 1);
+			cv.width = w * r; cv.height = h * r;
+			var c = cv.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0);
+			return c;
+		};
+		var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+		/* Riemann zeta on the critical line (computed values) */
+		var zetaCv = document.getElementById('animZeta');
+		if (zetaCv) {
+			var ZV = [1.46,1.434,1.363,1.267,1.163,1.065,0.978,0.902,0.837,0.782,0.736,0.698,0.665,0.638,0.615,0.596,0.58,0.566,0.555,0.547,0.54,0.534,0.53,0.528,0.527,0.526,0.527,0.529,0.531,0.534,0.539,0.543,0.549,0.555,0.562,0.569,0.577,0.585,0.594,0.604,0.614,0.624,0.635,0.646,0.658,0.671,0.683,0.697,0.71,0.724,0.739,0.754,0.769,0.785,0.801,0.817,0.834,0.851,0.868,0.886,0.904,0.922,0.94,0.959,0.978,0.997,1.017,1.036,1.056,1.076,1.096,1.116,1.136,1.155,1.175,1.195,1.215,1.235,1.254,1.274,1.293,1.312,1.33,1.348,1.366,1.383,1.4,1.416,1.431,1.446,1.46,1.474,1.486,1.498,1.508,1.518,1.527,1.534,1.54,1.545,1.549,1.552,1.552,1.552,1.55,1.546,1.541,1.533,1.525,1.514,1.501,1.486,1.47,1.451,1.43,1.408,1.382,1.355,1.326,1.294,1.26,1.224,1.185,1.144,1.1,1.055,1.007,0.956,0.903,0.848,0.791,0.732,0.67,0.606,0.54,0.472,0.403,0.331,0.257,0.182,0.106,0.027,0.052,0.133,0.215,0.297,0.381,0.465,0.55,0.635,0.72,0.805,0.89,0.974,1.058,1.141,1.223,1.304,1.383,1.461,1.537,1.61,1.681,1.75,1.816,1.879,1.939,1.996,2.049,2.098,2.143,2.184,2.22,2.252,2.279,2.302,2.319,2.332,2.339,2.34,2.337,2.328,2.313,2.293,2.267,2.235,2.198,2.155,2.107,2.054,1.995,1.93,1.861,1.787,1.708,1.625,1.537,1.445,1.349,1.25,1.148,1.043,0.935,0.825,0.713,0.599,0.485,0.37,0.255,0.139,0.025,0.088,0.2,0.31,0.417,0.521,0.622,0.72,0.813,0.901,0.984,1.062,1.133,1.199,1.258,1.309,1.354,1.391,1.42,1.442,1.455,1.459,1.455,1.443,1.422,1.392,1.354,1.306,1.251,1.187,1.115,1.035,0.948,0.853,0.751,0.642,0.527,0.406,0.28,0.15,0.015,0.124,0.265,0.409,0.555,0.701,0.848,0.995,1.141,1.285,1.426,1.565,1.699,1.829,1.954,2.073,2.185,2.291,2.388,2.478,2.559,2.63,2.692,2.744,2.786,2.817,2.837,2.847,2.845,2.833,2.809,2.774,2.729,2.673,2.607,2.531,2.445,2.35,2.247,2.135,2.017,1.891,1.76,1.624,1.483,1.339,1.192,1.043,0.894,0.744,0.596,0.45,0.307,0.167,0.033,0.096,0.218,0.333,0.44,0.538,0.626,0.703,0.77,0.826,0.869,0.901,0.919,0.926,0.919,0.899,0.867,0.822,0.764,0.694,0.613,0.52,0.416,0.303,0.18,0.048,0.091,0.237,0.389,0.546,0.706,0.868,1.033,1.197,1.36,1.521,1.679,1.832,1.979,2.12,2.253,2.376,2.49,2.592,2.683,2.762,2.826,2.878,2.914,2.936,2.942,2.934,2.909,2.869,2.814,2.744,2.659,2.56,2.447,2.321,2.183,2.034,1.874,1.705,1.528,1.344,1.154,0.96,0.763,0.565,0.366,0.168,0.027,0.218,0.403,0.582,0.752,0.914,1.064,1.204,1.331,1.444,1.543,1.628,1.697,1.75,1.787,1.808,1.812,1.801,1.774,1.731,1.673,1.601,1.516,1.418,1.309,1.189,1.061,0.924,0.782,0.634,0.484,0.331,0.179,0.028,0.12,0.263,0.4,0.529,0.649,0.758,0.855,0.939,1.009,1.064,1.102,1.124,1.129,1.116,1.085,1.037,0.97,0.886,0.785,0.667,0.534,0.386,0.224,0.049,0.137,0.332,0.536,0.746,0.961,1.179,1.399,1.617,1.833,2.045,2.251,2.448,2.636,2.812,2.975,3.124,3.256,3.372,3.47,3.548,3.607,3.646,3.663,3.661,3.637,3.593,3.528,3.444,3.342,3.221,3.084,2.932,2.765,2.587,2.397,2.199,1.995,1.785,1.572,1.359,1.146,0.937,0.733,0.537,0.349,0.172,0.008,0.142,0.277,0.395,0.496,0.578,0.641,0.685,0.709,0.712,0.697,0.662,0.609,0.538,0.451,0.348,0.231,0.102,0.037,0.186,0.341,0.5,0.663,0.825,0.986,1.143,1.294,1.436,1.568,1.688,1.794,1.884,1.957,2.011,2.046,2.061,2.054,2.026,1.976,1.904,1.81,1.696,1.562,1.408,1.237,1.049,0.846,0.631,0.404,0.169,0.072,0.318,0.565,0.812,1.055,1.292,1.521,1.739,1.945,2.135,2.308,2.462,2.596,2.708,2.796,2.86,2.899,2.913,2.902,2.865,2.803,2.717,2.608,2.476,2.323,2.152,1.963,1.759,1.543,1.315,1.08,0.839,0.595,0.352,0.11,0.126,0.355,0.574,0.781,0.973,1.149,1.307,1.446,1.563,1.659,1.733,1.783,1.81,1.815,1.797,1.758,1.698,1.619,1.523,1.41,1.284,1.146,0.999,0.845,0.687,0.527,0.369,0.214,0.067,0.072,0.199,0.313,0.41,0.489,0.549,0.587];
+			var ZZ = [14.1347,21.022,25.0109,30.4249,32.9351,37.5862,40.9187,43.3271,48.0052,49.7738,52.9703,56.4462,59.347];
+			var zc = ctx2d(zetaCv);
+			var zT = reduced ? 60 : 0, zPaused = reduced;
+			var ZX0 = 200, ZSC = 118, ZYB = 392, ZYT = 24;
+			var zy = function (t) { return ZYB - (ZYB - ZYT) * t / 60; };
+			var zStep = function () {
+				if (!zPaused && zT < 60) zT = Math.min(60, zT + 0.12);
+				zc.clearRect(0, 0, 740, 420);
+				zc.strokeStyle = INK; zc.lineWidth = 1.4;
+				zc.beginPath(); zc.moveTo(ZX0, ZYB); zc.lineTo(ZX0, ZYT); zc.stroke();
+				zc.fillStyle = MID; zc.font = '12px ' + FF; zc.textAlign = 'left';
+				zc.fillText('the critical line, Re s = 1\u20442', ZX0 + 10, ZYT + 10);
+				for (var tt = 0; tt <= 60; tt += 10) {
+					zc.strokeStyle = RULE;
+					zc.beginPath(); zc.moveTo(ZX0 - 5, zy(tt)); zc.lineTo(ZX0, zy(tt)); zc.stroke();
+					zc.fillStyle = MID; zc.textAlign = 'right';
+					zc.fillText('t = ' + tt, ZX0 - 9, zy(tt) + 4);
+				}
+				zc.strokeStyle = BLUE; zc.lineWidth = 1.5; zc.beginPath();
+				var n = Math.floor(zT / 0.1);
+				for (var i = 0; i <= n && i < ZV.length; i++) {
+					var px = ZX0 + ZSC * ZV[i], py = zy(i * 0.1);
+					i ? zc.lineTo(px, py) : zc.moveTo(px, py);
+				}
+				zc.stroke();
+				var cnt = 0;
+				for (var zi = 0; zi < ZZ.length; zi++) {
+					if (ZZ[zi] <= zT) {
+						cnt++;
+						zc.fillStyle = WINE;
+						zc.beginPath(); zc.arc(ZX0, zy(ZZ[zi]), 4, 0, 7); zc.fill();
+					}
+				}
+				zc.fillStyle = MID; zc.textAlign = 'left';
+				zc.fillText('trace: 1\u20442 + |\u03B6(1\u20442 + it)|', ZX0 + 170, ZYB - 6);
+				document.getElementById('zetaT').textContent = 't = ' + zT.toFixed(1);
+				document.getElementById('zetaN').textContent = 'zeros so far: ' + cnt;
+				requestAnimationFrame(zStep);
+			};
+			document.getElementById('zetaR').addEventListener('click', function () { zT = 0; });
+			document.getElementById('zetaP').addEventListener('click', function () {
+				zPaused = !zPaused; this.textContent = zPaused ? 'play' : 'pause';
+			});
+			requestAnimationFrame(zStep);
+		}
+		/* softmax over the primes' own energies (four bars, dial = sigma) */
+		var softCv = document.getElementById('animSoft');
+		if (softCv) {
+			var sPr = [2, 3, 5, 7];
+			var sc = ctx2d(softCv);
+			var drawSoft = function () {
+				var sig = +document.getElementById('softT').value;
+				document.getElementById('softTv').textContent = '\u03C3 = ' + sig.toFixed(2);
+				var w = sPr.map(function (p2) { return Math.pow(p2, -sig); });
+				var Z = w.reduce(function (a, b) { return a + b; }, 0);
+				document.getElementById('softZ').textContent = 'Z = P\u2084(\u03C3) = ' + Z.toFixed(3);
+				sc.clearRect(0, 0, 740, 210);
+				var bw = 120, gap = 45, x0 = 65, base = 168, wmax = Math.max.apply(null, w);
+				for (var i = 0; i < sPr.length; i++) {
+					var pr = w[i] / Z, x = x0 + i * (bw + gap);
+					sc.fillStyle = PRIME[sPr[i]];
+					sc.globalAlpha = 0.9;
+					sc.fillRect(x, base - pr * 135, bw, pr * 135);
+					sc.globalAlpha = 1;
+					sc.fillStyle = MID; sc.font = '12px ' + FF; sc.textAlign = 'center';
+					sc.fillText('p = ' + sPr[i] + '   energy ' + Math.log(sPr[i]).toFixed(2), x + bw / 2, base + 18);
+					sc.fillStyle = INK;
+					sc.fillText((100 * pr).toFixed(1) + '%', x + bw / 2, base - pr * 135 - 6);
+				}
+				sc.strokeStyle = RULE; sc.beginPath(); sc.moveTo(40, base); sc.lineTo(700, base); sc.stroke();
+				if (sig > 2.5973851271346716) {
+					sc.fillStyle = MID; sc.font = 'italic 12px ' + FF; sc.textAlign = 'left';
+					sc.fillText("past the clock shop's wall \u03C3* = 2.597", 40, 24);
+				}
+			};
+			document.getElementById('softT').addEventListener('input', drawSoft);
+			drawSoft();
+		}
+		/* clock shop */
+		var clockCv = document.getElementById('animClock');
+		if (clockCv) {
+			var cc = ctx2d(clockCv);
+			var trailCv = document.createElement('canvas');
+			trailCv.width = 740; trailCv.height = 420;
+			var tc = ctx2d(trailCv);
+			var t = 0, sigma = 1.30, cPaused = reduced, closeN = 0, wasClose = false, cSpeed = 6;
+			var CX = 445, CY = 210, S = 310;
+			var hands = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+			var logs = hands.map(Math.log), prevTip = null;
+			var tipAt = function (tt) {
+				var re = -0.25, im = 0;
+				for (var i = 0; i < hands.length; i++) {
+					var L = Math.pow(hands[i], -sigma);
+					re += L * Math.cos(-tt * logs[i]);
+					im += L * Math.sin(-tt * logs[i]);
+				}
+				return [re, im];
+			};
+			var clearTrail = function () { tc.clearRect(0, 0, 740, 420); prevTip = null; };
+			var resetClock = function () { t = 0; closeN = 0; wasClose = false; clearTrail(); };
+			var clockStep = function () {
+				if (!cPaused) {
+					var dt = 0.02 * cSpeed, sub = Math.max(1, Math.ceil(dt / 0.02));
+					for (var s2 = 0; s2 < sub; s2++) {
+						t += dt / sub;
+						var tp = tipAt(t);
+						var px = CX + tp[0] * S, py = CY - tp[1] * S;
+						if (prevTip) {
+							tc.strokeStyle = 'rgba(43,93,150,0.30)'; tc.lineWidth = 1;
+							tc.beginPath(); tc.moveTo(prevTip[0], prevTip[1]); tc.lineTo(px, py); tc.stroke();
+						}
+						prevTip = [px, py];
+						var rr2 = Math.hypot(tp[0], tp[1]);
+						if (rr2 < 0.035 && !wasClose) closeN++;
+						wasClose = rr2 < 0.035;
+					}
+				}
+				var re = -0.25, im = 0, pts = [[-0.25, 0]];
+				for (var i = 0; i < hands.length; i++) {
+					var L = Math.pow(hands[i], -sigma);
+					re += L * Math.cos(-t * logs[i]);
+					im += L * Math.sin(-t * logs[i]);
+					pts.push([re, im]);
+				}
+				var r = Math.hypot(re, im);
+				cc.clearRect(0, 0, 740, 420);
+				cc.drawImage(trailCv, 0, 0, 740, 420);
+				cc.strokeStyle = FAINT; cc.lineWidth = 1;
+				cc.beginPath(); cc.moveTo(CX - 12, CY); cc.lineTo(CX + 12, CY);
+				cc.moveTo(CX, CY - 12); cc.lineTo(CX, CY + 12); cc.stroke();
+				var ax = CX - 0.25 * S;
+				cc.fillStyle = INK; cc.fillRect(ax - 3, CY - 3, 6, 6);
+				cc.fillStyle = MID; cc.font = '12px ' + FF; cc.textAlign = 'left';
+				cc.fillText('anchor \u22121\u20444', ax - 30, CY + 22);
+				cc.lineWidth = 1.6;
+				for (var i2 = 0; i2 < pts.length - 1; i2++) {
+					cc.strokeStyle = PRIME[hands[i2]] || FAINT;
+					cc.beginPath();
+					cc.moveTo(CX + pts[i2][0] * S, CY - pts[i2][1] * S);
+					cc.lineTo(CX + pts[i2 + 1][0] * S, CY - pts[i2 + 1][1] * S);
+					cc.stroke();
+				}
+				var tx = CX + re * S, ty = CY - im * S;
+				cc.fillStyle = WINE; cc.beginPath(); cc.arc(tx, ty, 4, 0, 7); cc.fill();
+				if (r < 0.035) {
+					cc.strokeStyle = WINE; cc.lineWidth = 2;
+					cc.beginPath(); cc.arc(CX, CY, 16, 0, 7); cc.stroke();
+					cc.fillStyle = WINE; cc.font = 'bold 13px ' + FF;
+					cc.fillText('close pass', CX + 22, CY - 18);
+				}
+				cc.font = '12px ' + FF; cc.textAlign = 'left';
+				for (var kp = 0, kx = 18; kp < 4; kp++, kx += 66) {
+					cc.fillStyle = PRIME[[2, 3, 5, 7][kp]]; cc.fillRect(kx, 19, 14, 3);
+					cc.fillStyle = MID; cc.fillText([2, 3, 5, 7][kp] + '-hand', kx + 19, 24);
+				}
+				document.getElementById('clockT').textContent = 't = ' + t.toFixed(1);
+				document.getElementById('clockN').textContent = 'close passes: ' + closeN;
+				requestAnimationFrame(clockStep);
+			};
+			document.getElementById('clockS').addEventListener('input', function (e) {
+				sigma = +e.target.value; clearTrail();
+				document.getElementById('clockSv').textContent = '\u03C3 = ' + sigma.toFixed(2);
+			});
+			document.getElementById('clockSpeed').addEventListener('input', function (e) {
+				cSpeed = +e.target.value;
+			});
+			document.getElementById('clockHands').addEventListener('change', function () {
+				var list = this.value.split(/[\s,;]+/).map(Number).filter(function (v) {
+					return isFinite(v) && v === Math.floor(v) && v >= 2;
+				});
+				if (list.length) {
+					hands = list; logs = hands.map(Math.log);
+					this.value = list.join(', ');
+					resetClock();
+				}
+			});
+			document.getElementById('clockR').addEventListener('click', resetClock);
+			document.getElementById('clockP').addEventListener('click', function () {
+				cPaused = !cPaused; this.textContent = cPaused ? 'play' : 'pause';
+			});
+			requestAnimationFrame(clockStep);
+		}
+		/* Shor phasors */
+		var shorCv = document.getElementById('animShor');
+		if (shorCv) {
+			var Q = 256, rr = 4, x0s = 1, comb = [];
+			for (var x = x0s; x < Q; x += rr) comb.push(x);
+			var spec = [];
+			for (var k = 0; k < Q; k++) {
+				var sre = 0, sim = 0;
+				for (var m = 0; m < comb.length; m++) {
+					var ph = 2 * Math.PI * comb[m] * k / Q;
+					sre += Math.cos(ph); sim += Math.sin(ph);
+				}
+				spec.push(sre * sre + sim * sim);
+			}
+			var smax = Math.max.apply(null, spec);
+			var hc = ctx2d(shorCv);
+			var kNow = 0, sweeping = !reduced;
+			var shorStep = function () {
+				if (sweeping) { kNow += 0.22; if (kNow > 255) kNow = 0;
+					document.getElementById('shorK').value = kNow; }
+				else kNow = +document.getElementById('shorK').value;
+				document.getElementById('shorKv').textContent = 'k = ' + kNow.toFixed(1);
+				hc.clearRect(0, 0, 740, 300);
+				var px = 148, py = 168, L = 1.85, re = 0, im = 0;
+				hc.lineWidth = 1.5;
+				for (var m2 = 0; m2 < comb.length; m2++) {
+					var ph2 = 2 * Math.PI * comb[m2] * kNow / Q;
+					var nre = re + Math.cos(ph2), nim = im + Math.sin(ph2);
+					hc.strokeStyle = m2 % 2 ? BLUE : INK;
+					hc.beginPath(); hc.moveTo(px + re * L, py - im * L);
+					hc.lineTo(px + nre * L, py - nim * L); hc.stroke();
+					re = nre; im = nim;
+				}
+				var amp = Math.hypot(re, im) / comb.length;
+				hc.fillStyle = MID; hc.font = '12px ' + FF; hc.textAlign = 'left';
+				hc.fillText('phasor chain, ' + comb.length + ' ticks', 26, 26);
+				hc.fillStyle = amp > 0.8 ? WINE : INK;
+				hc.fillText('|sum| / max = ' + amp.toFixed(2) + (amp > 0.8 ? '   ALIGNED' : ''), 26, 44);
+				var bx = 305, bw2 = 410, bh = 210, by = 262;
+				hc.strokeStyle = RULE; hc.strokeRect(bx, by - bh, bw2, bh);
+				for (var k2 = 0; k2 < Q; k2++) {
+					var h = bh * spec[k2] / smax;
+					hc.fillStyle = BLUE; hc.globalAlpha = 0.85;
+					hc.fillRect(bx + k2 * (bw2 / Q), by - h, Math.max(1, bw2 / Q - 0.4), h);
+				}
+				hc.globalAlpha = 1;
+				var mk = bx + kNow * (bw2 / Q);
+				hc.strokeStyle = WINE; hc.lineWidth = 1.5;
+				hc.beginPath(); hc.moveTo(mk, by - bh - 8); hc.lineTo(mk, by); hc.stroke();
+				hc.fillStyle = MID;
+				hc.fillText('spectrum |A(k)|\u00B2, peaks every Q/r = 256/4 = 64', bx, 26);
+				requestAnimationFrame(shorStep);
+			};
+			document.getElementById('shorK').addEventListener('input', function () { sweeping = false;
+				document.getElementById('shorP').textContent = 'resume sweep'; });
+			document.getElementById('shorP').addEventListener('click', function () {
+				sweeping = !sweeping; this.textContent = sweeping ? 'pause sweep' : 'resume sweep';
+			});
+			requestAnimationFrame(shorStep);
+		}
+
+
+		/* dominance ledger: winding + time shares at sigma = 1.30 */
+		var domCv = document.getElementById('animDom');
+		if (domCv) {
+			var dc = ctx2d(domCv);
+			var dPr = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+			var dLg = dPr.map(Math.log), dSig = 1.30;
+			var dLen = dPr.map(function (p2) { return Math.pow(p2, -dSig); });
+			var Q_TARGET = { 2: 0.623, 3: 0.148, 5: 0.042, 7: 0.017 };
+			var DCOL = PRIME;
+			var dT = 0, dW = 0, dPhiPrev = null, dPaused = reduced, dSpeed = 8;
+			var dShare = { 2: 0, 3: 0, 5: 0, 7: 0, none: 0 };
+			var dReset = function () {
+				dT = 0; dW = 0; dPhiPrev = null;
+				dShare = { 2: 0, 3: 0, 5: 0, 7: 0, none: 0 };
+			};
+			var dStep = function () {
+				if (!dPaused) {
+					var dt = 0.02 * dSpeed, sub = Math.max(1, Math.ceil(dt / 0.02));
+					for (var s4 = 0; s4 < sub; s4++) {
+						dT += dt / sub;
+						var re = -0.25, im = 0, terms = [];
+						for (var i = 0; i < dPr.length; i++) {
+							var tx2 = dLen[i] * Math.cos(-dT * dLg[i]);
+							var ty2 = dLen[i] * Math.sin(-dT * dLg[i]);
+							re += tx2; im += ty2; terms.push([tx2, ty2]);
+						}
+						var phi = Math.atan2(im, re);
+						if (dPhiPrev !== null) {
+							var dphi = phi - dPhiPrev;
+							if (dphi > Math.PI) dphi -= 2 * Math.PI;
+							if (dphi < -Math.PI) dphi += 2 * Math.PI;
+							dW += dphi;
+						}
+						dPhiPrev = phi;
+						var winner = 'none';
+						for (var j = 0; j < 4; j++) {
+							var rr2 = Math.hypot(re - terms[j][0], im - terms[j][1]);
+							if (dLen[j] > rr2) { dShare[dPr[j]] += dt / sub; winner = dPr[j]; }
+						}
+						if (winner === 'none') dShare.none += dt / sub;
+					}
+				}
+				dc.clearRect(0, 0, 740, 420);
+				/* left: mini chain */
+				var CX2 = 190, CY2 = 205, S2 = 210;
+				var re2 = -0.25, im2 = 0, pts2 = [[-0.25, 0]], win2 = 'none', winIdx = -1;
+				var terms2 = [], wins = [];
+				for (var i2 = 0; i2 < dPr.length; i2++) {
+					var a2 = dLen[i2] * Math.cos(-dT * dLg[i2]);
+					var b2 = dLen[i2] * Math.sin(-dT * dLg[i2]);
+					re2 += a2; im2 += b2; pts2.push([re2, im2]); terms2.push([a2, b2]);
+				}
+				for (var j2 = 0; j2 < 4; j2++) {
+					var rr3 = Math.hypot(re2 - terms2[j2][0], im2 - terms2[j2][1]);
+					if (dLen[j2] > rr3) { if (win2 === 'none') { win2 = dPr[j2]; winIdx = j2; } wins.push(j2); }
+				}
+				dc.strokeStyle = FAINT; dc.lineWidth = 1;
+				dc.beginPath(); dc.moveTo(CX2 - 10, CY2); dc.lineTo(CX2 + 10, CY2);
+				dc.moveTo(CX2, CY2 - 10); dc.lineTo(CX2, CY2 + 10); dc.stroke();
+				dc.lineWidth = 1.6;
+				for (var i3 = 0; i3 < pts2.length - 1; i3++) {
+					dc.strokeStyle = (wins.indexOf(i3) >= 0) ? (DCOL[dPr[i3]] || INK) : (i3 < 4 ? INK : FAINT);
+					dc.beginPath();
+					dc.moveTo(CX2 + pts2[i3][0] * S2, CY2 - pts2[i3][1] * S2);
+					dc.lineTo(CX2 + pts2[i3 + 1][0] * S2, CY2 - pts2[i3 + 1][1] * S2);
+					dc.stroke();
+				}
+				dc.fillStyle = win2 === 'none' ? MID : DCOL[win2];
+				dc.beginPath(); dc.arc(CX2 + re2 * S2, CY2 - im2 * S2, 4, 0, 7); dc.fill();
+				dc.font = 'bold 14px ' + FF; dc.textAlign = 'left';
+				dc.fillText(wins.length === 0 ? 'no hand dominates' : wins.map(function (w) { return 'the ' + dPr[w] + '-hand'; }).join(' and ') + (wins.length > 1 ? ' dominate' : ' dominates'), 24, 34);
+				dc.fillStyle = MID; dc.font = '12px ' + FF;
+				dc.fillText('σ = 1.30, first 25 hands', 24, 52);
+				/* right: share meters */
+				var mx = 420, mw = 260, my0 = 70, mh = 16, gap2 = 44;
+				dc.fillText('share of time in the lead   (tick = predicted q)', mx, 44);
+				var keys = [2, 3, 5, 7];
+				for (var m3 = 0; m3 < 4; m3++) {
+					var pk = keys[m3], yb2 = my0 + m3 * gap2;
+					var frac = dT > 0 ? dShare[pk] / dT : 0;
+					dc.strokeStyle = RULE; dc.strokeRect(mx, yb2, mw, mh);
+					dc.fillStyle = DCOL[pk]; dc.globalAlpha = 0.85;
+					dc.fillRect(mx, yb2, mw * Math.min(1, frac), mh);
+					dc.globalAlpha = 1;
+					var tx3 = mx + mw * Q_TARGET[pk];
+					dc.strokeStyle = INK; dc.lineWidth = 1.5;
+					dc.beginPath(); dc.moveTo(tx3, yb2 - 4); dc.lineTo(tx3, yb2 + mh + 4); dc.stroke();
+					dc.fillStyle = INK; dc.font = '12px ' + FF;
+					dc.fillText(pk + ':  ' + (100 * frac).toFixed(1) + '%  (q = ' + (100 * Q_TARGET[pk]).toFixed(1) + ')', mx, yb2 - 7);
+				}
+				var laps = Math.floor(Math.abs(dW) / (2 * Math.PI));
+				document.getElementById('domT').textContent = 't = ' + dT.toFixed(1);
+				document.getElementById('domL').textContent = 'zeros booked: ' + laps;
+				document.getElementById('domR').textContent = dT > 30
+					? 'rate so far: ' + (laps / dT).toFixed(3) + '  (predicted 0.116)' : 'rate so far: warming up';
+				requestAnimationFrame(dStep);
+			};
+			document.getElementById('domSpeed').addEventListener('input', function (e) { dSpeed = +e.target.value; });
+			document.getElementById('domReset').addEventListener('click', dReset);
+			document.getElementById('domP').addEventListener('click', function () {
+				dPaused = !dPaused; this.textContent = dPaused ? 'play' : 'pause';
+			});
+			requestAnimationFrame(dStep);
+		}
+		/* token flow: tokens as interacting particles on a circle */
+		var flowCv = document.getElementById('animFlow');
+		if (flowCv) {
+			var fc = ctx2d(flowCv);
+			var FN = 24, fBeta = 2.0, fPaused = reduced, depth = 0, fTh = [];
+			var FCX = 370, FCY = 152, FR = 112;
+			var fRestart = function () {
+				fTh = []; depth = 0;
+				for (var i = 0; i < FN; i++) fTh.push(2 * Math.PI * i / FN + (Math.random() - 0.5) * 0.1);
+			};
+			fRestart();
+			var fStep = function () {
+				if (!fPaused) {
+					for (var s3 = 0; s3 < 2; s3++) {
+						var xs = fTh.map(function (a) { return [Math.cos(a), Math.sin(a)]; });
+						var nth = [];
+						for (var i = 0; i < FN; i++) {
+							var Zf = 0, fx = 0, fy = 0;
+							for (var j = 0; j < FN; j++) {
+								var wf = Math.exp(fBeta * (xs[i][0] * xs[j][0] + xs[i][1] * xs[j][1]));
+								Zf += wf; fx += wf * xs[j][0]; fy += wf * xs[j][1];
+							}
+							fx /= Zf; fy /= Zf;
+							var dotf = fx * xs[i][0] + fy * xs[i][1];
+							var tx = fx - dotf * xs[i][0], ty = fy - dotf * xs[i][1];
+							var nx = xs[i][0] + 0.1 * tx, ny = xs[i][1] + 0.1 * ty;
+							nth.push(Math.atan2(ny, nx));
+						}
+						fTh = nth; depth += 0.1;
+					}
+				}
+				fc.clearRect(0, 0, 740, 300);
+				fc.strokeStyle = RULE; fc.lineWidth = 1;
+				fc.beginPath(); fc.arc(FCX, FCY, FR, 0, 7); fc.stroke();
+				for (var i2 = 0; i2 < FN; i2++) {
+					fc.fillStyle = BLUE; fc.globalAlpha = 0.85;
+					fc.beginPath();
+					fc.arc(FCX + FR * Math.cos(fTh[i2]), FCY - FR * Math.sin(fTh[i2]), 5, 0, 7);
+					fc.fill();
+				}
+				fc.globalAlpha = 1;
+				var a2 = fTh.map(function (v) { var m = v % (2 * Math.PI); return m < 0 ? m + 2 * Math.PI : m; }).sort(function (x, y) { return x - y; });
+				var cl = 0;
+				for (var g = 0; g < a2.length; g++) {
+					var gap = (a2[(g + 1) % a2.length] - a2[g] + 2 * Math.PI) % (2 * Math.PI);
+					if (gap > 0.2) cl++;
+				}
+				cl = Math.max(1, cl);
+				document.getElementById('flowT').textContent = 'depth = ' + depth.toFixed(0);
+				document.getElementById('flowC').textContent = 'clusters: ' + cl;
+				requestAnimationFrame(fStep);
+			};
+			document.getElementById('flowB').addEventListener('input', function (e) {
+				fBeta = +e.target.value;
+				fRestart();
+				document.getElementById('flowBv').textContent = '\u03B2 = ' + fBeta.toFixed(1);
+			});
+			document.getElementById('flowR').addEventListener('click', fRestart);
+			document.getElementById('flowP').addEventListener('click', function () {
+				fPaused = !fPaused; this.textContent = fPaused ? 'play' : 'pause';
+			});
+			requestAnimationFrame(fStep);
+		}
+	})();
+	</script>
+</body>
+</html>
