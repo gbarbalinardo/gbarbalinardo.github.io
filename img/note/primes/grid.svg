@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 300" width="740" height="300" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-label="A grid with a row for each power of 2 and a column for each power of 3. Each cell holds their product, and every number built from 2s and 3s appears in exactly one cell.">
+<rect width="740" height="300" fill="#FBFAF7"/>
+<text x="414.0" y="30.0" font-size="11" fill="#6B6B6B" text-anchor="middle" font-weight="bold" letter-spacing="1.4" style="font-variant-numeric:tabular-nums">HOW MANY 3S</text>
+<text x="40.0" y="184.0" font-size="11" fill="#6B6B6B" text-anchor="start" font-weight="bold" letter-spacing="1.4" style="font-variant-numeric:tabular-nums">HOW MANY 2S</text>
+<text x="276.0" y="54.0" font-size="12" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">none</text>
+<text x="276.0" y="76.0" font-size="15" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">1</text>
+<text x="368.0" y="54.0" font-size="12" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">one</text>
+<text x="368.0" y="76.0" font-size="15" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">3</text>
+<text x="460.0" y="54.0" font-size="12" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">two</text>
+<text x="460.0" y="76.0" font-size="15" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">9</text>
+<text x="552.0" y="54.0" font-size="12" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">three</text>
+<text x="552.0" y="76.0" font-size="15" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">27</text>
+<text x="182.0" y="118.0" font-size="12" fill="#6B6B6B" text-anchor="end" font-weight="normal" style="font-variant-numeric:tabular-nums">none</text>
+<text x="208.0" y="119.0" font-size="15" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">1</text>
+<rect x="232" y="94" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="276.0" y="119.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">1</text>
+<rect x="324" y="94" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="368.0" y="119.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">3</text>
+<rect x="416" y="94" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="460.0" y="119.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">9</text>
+<rect x="508" y="94" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="552.0" y="119.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">27</text>
+<text x="182.0" y="162.0" font-size="12" fill="#6B6B6B" text-anchor="end" font-weight="normal" style="font-variant-numeric:tabular-nums">one</text>
+<text x="208.0" y="163.0" font-size="15" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">2</text>
+<rect x="232" y="138" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="276.0" y="163.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">2</text>
+<rect x="324" y="138" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="368.0" y="163.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">6</text>
+<rect x="416" y="138" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="460.0" y="163.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">18</text>
+<rect x="508" y="138" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="552.0" y="163.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">54</text>
+<text x="182.0" y="206.0" font-size="12" fill="#6B6B6B" text-anchor="end" font-weight="normal" style="font-variant-numeric:tabular-nums">two</text>
+<text x="208.0" y="207.0" font-size="15" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">4</text>
+<rect x="232" y="182" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="276.0" y="207.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">4</text>
+<rect x="324" y="182" width="88" height="40" rx="3" fill="#F2EEE6" stroke="#1A1A1A" stroke-width="1.6"/>
+<text x="368.0" y="207.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">12</text>
+<rect x="416" y="182" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="460.0" y="207.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">36</text>
+<rect x="508" y="182" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="552.0" y="207.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">108</text>
+<text x="182.0" y="250.0" font-size="12" fill="#6B6B6B" text-anchor="end" font-weight="normal" style="font-variant-numeric:tabular-nums">three</text>
+<text x="208.0" y="251.0" font-size="15" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">8</text>
+<rect x="232" y="226" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="276.0" y="251.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">8</text>
+<rect x="324" y="226" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="368.0" y="251.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">24</text>
+<rect x="416" y="226" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="460.0" y="251.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">72</text>
+<rect x="508" y="226" width="88" height="40" rx="3" fill="#FBFAF7" stroke="#DAD6CC" stroke-width="1"/>
+<text x="552.0" y="251.0" font-size="15" fill="#1A1A1A" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">216</text>
+<text x="616.0" y="196.0" font-size="12" fill="#1A1A1A" text-anchor="start" font-weight="normal" style="font-variant-numeric:tabular-nums">12 = two 2s, one 3:</text>
+<text x="616.0" y="213.0" font-size="12" fill="#6B6B6B" text-anchor="start" font-weight="normal" style="font-variant-numeric:tabular-nums">one cell,</text>
+<text x="616.0" y="229.0" font-size="12" fill="#6B6B6B" text-anchor="start" font-weight="normal" style="font-variant-numeric:tabular-nums">whatever the order</text>
+</svg>
