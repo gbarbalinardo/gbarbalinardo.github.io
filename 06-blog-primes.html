@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Part 1: The Riemann Hypothesis and a Function Whose Zeros Scatter</title>
+    <title>Part 1: A Wine Riddle, Riemann's Line, and the Quasicrystal in the Primes</title>
 
     <meta name="description"
           content="595 branch points of a relative of Riemann's zeta scatter off any line, yet an exact prime-dominance formula predicts their density to within one point.">
-    <meta itemprop="name" content="Part 1: The Riemann Hypothesis and a Function Whose Zeros Scatter">
+    <meta itemprop="name" content="Part 1: A Wine Riddle, Riemann's Line, and the Quasicrystal in the Primes">
     <meta itemprop="description"
           content="595 branch points of a relative of Riemann's zeta scatter off any line, yet an exact prime-dominance formula predicts their density to within one point.">
     <meta itemprop="image" content="https://giuseppe.barbalinardo.com/img/note/primes/card-primes.jpg">
     <meta property="og:url" content="https://giuseppe.barbalinardo.com/06-blog-primes.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Part 1: The Riemann Hypothesis and a Function Whose Zeros Scatter">
+    <meta property="og:title" content="Part 1: A Wine Riddle, Riemann's Line, and the Quasicrystal in the Primes">
     <meta property="og:description"
           content="595 branch points of a relative of Riemann's zeta scatter off any line, yet an exact prime-dominance formula predicts their density to within one point.">
     <meta property="og:image" content="https://giuseppe.barbalinardo.com/img/note/primes/card-primes.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Part 1: The Riemann Hypothesis and a Function Whose Zeros Scatter">
+    <meta name="twitter:title" content="Part 1: A Wine Riddle, Riemann's Line, and the Quasicrystal in the Primes">
     <meta name="twitter:description"
           content="595 branch points of a relative of Riemann's zeta scatter off any line, yet an exact prime-dominance formula predicts their density to within one point.">
     <meta name="twitter:image" content="https://giuseppe.barbalinardo.com/img/note/primes/card-primes.jpg">
@@ -113,8 +113,8 @@
 
 	<header class="header-section">
 		<div class="header-wrap">
-			<h2 class="page-title">Part 1: The Riemann Hypothesis</h2>
-			<h2 class="page-title">and a Function Whose Zeros Scatter</h2>
+			<h2 class="page-title">Part 1: A Wine Riddle, Riemann's Line,</h2>
+			<h2 class="page-title">and the Quasicrystal in the Primes</h2>
 			<div class="header-nav">
 				<a href="index.html"><i class="fa fa-home"></i> Home</a>
 			</div>
@@ -159,13 +159,15 @@
 
 							<p>Follow that independence all the way to the primes, which share no common measure at all: multiply 2 by itself as often as you like and you will never land on a power of 3, 5, or any other prime. Point the tools of statistical mechanics at that spectrum, and you land one door down from Riemann's zeta function on a model whose singularities scatter across a band instead of lining up, yet still diffract like a crystal, cross into the critical strip, and obey an exact law. This is Part 1 of a two-part essay developed with multiple AI systems alongside my own calculations and code; the story starts with the famous neighbor next door.</p>
 
-							<h2 style="margin-bottom: 20px;">What happened to the line in 2026</h2>
+							<h2 style="margin-bottom: 20px;">Riemann's vertical line, and a neighbor that scatters</h2>
 
-							<p>Riemann's zeta function starts from the simplest infinite series in mathematics, one term per positive integer:</p>
+							<p>In 1859, Bernhard Riemann wrote down a function built from every positive integer and noticed something eerie about where it vanishes. Plot those zeros on a two-dimensional map of complex numbers, and beyond a few simple negative integers, every single zero appeared to fall on one vertical line. Proving that none of them ever drifts off that line became the Riemann hypothesis, the most famous open problem in mathematics.</p>
+
+							<p>The function behind that line starts from the simplest infinite series in arithmetic, one term per positive integer:</p>
 
 							<p style="text-align:center; margin:16px 0;">$$\zeta(s) = \frac{1}{1^s} + \frac{1}{2^s} + \frac{1}{3^s} + \cdots$$</p>
 
-							<p>For real $s &gt; 1$ the series converges (at $s = 2$ it equals $\pi^2/6$). Let $s = \sigma + it$ be complex, plotted $\sigma$ units right and $t$ units up, where $i^2 = -1$: I call $\sigma = \operatorname{Re}\, s$ the real part and $t = \operatorname{Im}\, s$ the height. Drawn as arrows from the origin, complex numbers add tip to tail and multiply by multiplying lengths and adding angles; an arrow's length is written with bars, as in $|\zeta|$. The series itself converges only for $\sigma &gt; 1$, yet the function extends uniquely across the rest of the plane (except for a pole at $s = 1$). Beyond the trivial zeros at $-2, -4, -6, \ldots$, every known zero lies on one vertical line, $\operatorname{Re}\, s = \tfrac12$, the critical line. In 1859 Riemann conjectured that all nontrivial zeros lie there.</p>
+							<p>For real $s &gt; 1$ the series converges (at $s = 2$ it equals $\pi^2/6$). Let $s = \sigma + it$ be complex, plotted $\sigma$ units right and $t$ units up, where $i^2 = -1$: I call $\sigma = \operatorname{Re}\, s$ the real part and $t = \operatorname{Im}\, s$ the height. Drawn as arrows from the origin, complex numbers add tip to tail and multiply by multiplying lengths and adding angles; an arrow's length is written with bars, as in $|\zeta|$. The series itself converges only for $\sigma &gt; 1$, yet the function extends uniquely across the rest of the plane (except for a pole at $s = 1$). Beyond the trivial zeros at $-2, -4, -6, \ldots$, every known zero lies on the single vertical line $\operatorname{Re}\, s = \tfrac12$, called the critical line.</p>
 
 							<figure class="fig">
 								<canvas id="animZeta" class="anim-canvas" width="740" height="420"></canvas>
@@ -469,7 +471,7 @@
 
 							<p>Looking back at the whole sequence, nothing here leaves the craft I trained in. Treat the primes as a harmonic spectrum and $\zeta$ is a crystal with zero residual entropy. Switch on cubic-vertex assembly histories and glassy configurational entropy triggers a Hagedorn transition at $P = \tfrac14$. Rotate into complex temperature and the survival amplitude produces a cloud of branch points that scatters off every vertical line, obeys an exact dominance density, diffracts like a nonlinear quasicrystal at composite integers, and crosses $\operatorname{Re}\, s = 1$ toward Riemann's critical line. I went looking for a line and came home with a quasicrystal and a law that counts it.</p>
 
-							<p><em>That completes Part 1: the prime gas, its quasicrystal diffraction, and its branch points across $\operatorname{Re}\, s = 1$. In <a href="08-blog-clocks-shor.html">Part 2: Clocks That Repeat, and Clocks That Talk</a>, we stay in the same shop of turning arrows and break its two rules one at a time: first letting clocks share a finite rhythm (Shor's quantum factoring algorithm, ending on the same gcd as my grandfather's wine riddle), then letting clocks pull on one another (coupled attention flows in deep transformers), before closing on what two-dimensional slicing history remembers.</em></p>
+							<p><em>That completes Part 1: the prime gas, its quasicrystal diffraction, and its branch points across $\operatorname{Re}\, s = 1$. In <a href="08-blog-clocks-shor.html">Part 2: Breaking RSA and Synchronizing Transformers with the Same Clocks</a>, we stay in the same shop of turning arrows and break its two rules one at a time: first letting clocks share a finite rhythm (Shor's quantum factoring algorithm, ending on the same gcd as my grandfather's wine riddle), then letting clocks pull on one another (coupled attention flows in deep transformers), before closing on what two-dimensional slicing history remembers.</em></p>
 
 							<p><em>The paper: <a href="https://doi.org/10.5281/zenodo.21252898">Prime-Leaf Tree Theory</a>. Code and data (v0.3.0): <a href="https://github.com/gbarbalinardo/primeleaf">github.com/gbarbalinardo/primeleaf</a>. The corrected entry: <a href="https://oeis.org/A375120">OEIS A375120</a>.</em></p>
 
