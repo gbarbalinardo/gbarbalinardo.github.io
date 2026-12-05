@@ -158,7 +158,7 @@
 
 							<h2 style="margin-bottom: 20px;">Shor's algorithm: clocks that repeat</h2>
 
-							<p>In 1994, Peter Shor showed that a quantum computer does not hunt for the hidden seam at all. Instead, it listens for a chord.</p>
+							<p>In 1994, <a href="https://arxiv.org/abs/quant-ph/9508027">Peter Shor showed</a> that a quantum computer does not hunt for the hidden seam at all. Instead, it listens for a chord.</p>
 
 							<p>Pick a base $a$ that shares no factor with $N$ (if it happens to share one, $\gcd(a, N)$ hands you the answer immediately) and track the remainders $a, a^2, a^3, \ldots \pmod N$. Because only finitely many remainders exist, the sequence must loop back with some smallest period $r$. On a classical machine, finding $r$ still requires stepping through exponentially many powers. On a quantum machine, $r$ is a frequency waiting to be heard by interference.</p>
 
@@ -198,13 +198,13 @@
 
 							<p>Why did $2^2 - 1 = 3$ split 15 cleanly? Look back at the table at half-period $x = r/2 = 2$: there $2^2 \equiv 1 \pmod 3$ while $2^2 \equiv -1 \pmod 5$. The two prime clocks are caught out of step, so $2^2 - 1$ is divisible by 3 and not by 5. Two bad-luck traps require drawing a fresh random base $a$: either $r$ is odd (no integer half-period exists), or $r$ is even yet $a^{r/2} \equiv -1 \pmod N$, meaning both prime clocks land on $-1$ together (as for $N = 15, a = 14$, where $r = 2$ and $14^1 \equiv -1$). For any odd composite with at least two distinct prime factors, at least half of all coprime bases avoid both traps.</p>
 
-							<p>Shor's modular clocks also stay close to Euler's product from Part 1. For $N = pq$, the period $r$ always divides Euler's totient $\varphi(N) = (p - 1)(q - 1) = N(1 - 1/p)(1 - 1/q)$, the inverted Euler factors of $\zeta(1)$ kept only for the primes dividing $N$ (for $N = 15$, $\varphi(15) = 8$, and $r = 4$ divides 8). Dirichlet fused both kinds of clock in 1837 inside his $L$-functions, twisting $n^{-s}$ by periodic modular characters; those are the functions covered by the generalized Riemann hypothesis.</p>
+							<p>Shor's modular clocks also stay close to Euler's product from Part 1. For $N = pq$, the period $r$ always divides Euler's totient $\varphi(N) = (p - 1)(q - 1) = N(1 - 1/p)(1 - 1/q)$, the inverted Euler factors of $\zeta(1)$ kept only for the primes dividing $N$ (for $N = 15$, $\varphi(15) = 8$, and $r = 4$ divides 8). Dirichlet fused both kinds of clock in 1837 inside his <a href="https://en.wikipedia.org/wiki/Dirichlet_L-function">$L$-functions</a>, twisting $n^{-s}$ by periodic modular characters; those are the functions covered by the generalized Riemann hypothesis.</p>
 
 							<p>Finally, stepping up to $N = 21$ with $a = 2$ shows finite-grid leakage when $r$ does not divide $Q$. Here $r = 6$, so target spikes fall at multiples of $2048/6 \approx 341.33$: only $k = 0$ and $k = 1024$ land cleanly on the grid (probability $0.167$ each), while the four off-grid peaks smear across neighboring bins (peak height $0.114$). My first simulated draw landed on $k = 1024$, where $1024/2048$ reduces to $1/2$ instead of $3/6$ because 3 and 6 share a factor. Even that reduced guess $r' = 2$ happened to yield $\gcd(2^1 + 1, 21) = 3$, though in practice one simply re-runs or uses continued fractions on off-grid peaks.</p>
 
 							</details>
 
-							<p>Of course, real hardware remains far behind the blackboard. Experimental quantum chips have run heavily compiled versions of Shor's circuit on tiny composites like 15 and 21, and today's processors hold roughly a thousand noisy physical qubits. Resource estimates for breaking RSA-2048 have fallen sharply, from about 20 million noisy qubits over eight hours (Gidney and Ekerå, 2019) to under one million noisy qubits over roughly a week (Gidney, 2025), yet fault-tolerant machines at that scale are still years away. Even so, the contrast with Part 1 is already clear. Switch the clocks from incommensurable to periodic, and the same turning arrows trade ergodic scatter for resonant factoring.</p>
+							<p>Of course, real hardware remains far behind the blackboard. Experimental quantum chips have run heavily compiled versions of Shor's circuit on tiny composites like 15 and 21, and today's processors hold roughly a thousand noisy physical qubits. Resource estimates for breaking RSA-2048 have fallen sharply, from about 20 million noisy qubits over eight hours (<a href="https://arxiv.org/abs/1905.09749">Gidney and Ekerå, 2019</a>) to under one million noisy qubits over roughly a week (<a href="https://arxiv.org/abs/2505.15917">Gidney, 2025</a>), yet fault-tolerant machines at that scale are still years away. Even so, the contrast with Part 1 is already clear. Switch the clocks from incommensurable to periodic, and the same turning arrows trade ergodic scatter for resonant factoring.</p>
 
 							<h2 style="margin-bottom: 20px;">Attention in motion: clocks that talk to each other</h2>
 
@@ -216,7 +216,7 @@
 
 							<p>Treat layer depth as continuous time and place each token on a circle (the two-dimensional toy version of the high-dimensional sphere on which normalized embeddings live). At each step in depth, every token shifts slightly toward the softmax-weighted average of all tokens, with inverse temperature $\beta$ tuning how selective the pull is. Turn $\beta$ down (hot attention) and every token listens broadly across the whole circle; turn $\beta$ up (cold attention) and each token listens almost exclusively to its closest neighbors.</p>
 
-							<p>At that point the clocks behave as <strong>coupled oscillators</strong> pulling one another into alignment, a close relative of the Kuramoto model physicists use for flashing fireflies, phase-locking Josephson junctions, and ordering spins in a magnet. Mathematicians (including Borjan Geshkovski, Cyril Letrouit, Yury Polyanskiy, and Philippe Rigollet) have formalized self-attention in this exact language, proving that tokens cluster spontaneously as depth grows.</p>
+							<p>At that point the clocks behave as <strong>coupled oscillators</strong> pulling one another into alignment, a close relative of the <a href="https://en.wikipedia.org/wiki/Kuramoto_model">Kuramoto model</a> physicists use for flashing fireflies, phase-locking Josephson junctions, and ordering spins in a magnet. Mathematicians (including <a href="https://arxiv.org/abs/2312.10794">Borjan Geshkovski, Cyril Letrouit, Yury Polyanskiy, and Philippe Rigollet</a>) have formalized self-attention in this exact language, proving that tokens cluster spontaneously as depth grows.</p>
 
 							<figure class="fig">
 								<canvas id="animFlow" class="anim-canvas" width="740" height="300"></canvas>
