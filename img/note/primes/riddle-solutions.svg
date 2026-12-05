@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 304" width="740" height="304" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-label="Directed state graph of the two simple solutions to the 8, 5, 3 wine-pouring riddle: a 7-pour route starting 8 to 5, and an 8-pour route starting 8 to 3.">
+<rect width="740" height="304" fill="#FBFAF7"/>
+<circle cx="110.6" cy="28" r="4.2" fill="#9E2B25"/>
+<text x="120.6" y="32.0" font-size="10.5" fill="#6B6B6B" text-anchor="start" font-weight="bold" letter-spacing="1.2" style="font-variant-numeric:tabular-nums">ROUTE 1: POUR 8 TO 5 FIRST (7 POURS)</text>
+<circle cx="98.8" cy="278" r="4.2" fill="#2B5D96"/>
+<text x="108.8" y="282.0" font-size="10.5" fill="#6B6B6B" text-anchor="start" font-weight="bold" letter-spacing="1.2" style="font-variant-numeric:tabular-nums">ROUTE 2: POUR 8 TO 3 FIRST (8 POURS)</text>
+<line x1="110" y1="152.0" x2="630" y2="152.0" stroke="#DAD6CC" stroke-width="1" stroke-dasharray="3,4"/>
+<rect x="214" y="141.0" width="312" height="22" fill="#FBFAF7"/>
+<text x="370.0" y="156.0" font-size="11" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">two distinct paths to (4, 4, 0); nodes show (8L, 5L, 3L)</text>
+<text x="39.0" y="120.0" font-size="10" fill="#6B6B6B" text-anchor="middle" font-weight="bold" letter-spacing="1.2" style="font-variant-numeric:tabular-nums">START</text>
+<text x="701.0" y="120.0" font-size="10" fill="#1A1A1A" text-anchor="middle" font-weight="bold" letter-spacing="1.2" style="font-variant-numeric:tabular-nums">GOAL</text>
+<path d="M 67.0 141.0 C 83.1 141.0, 83.1 82.0, 99.2 82.0" fill="none" stroke="#9E2B25" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="104.6,82.0 98.6,78.9 98.6,85.1" fill="#9E2B25"/>
+<text x="80.3" y="74.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">8→5</text>
+<path d="M 67.0 163.0 C 77.2 163.0, 77.2 222.0, 87.3 222.0" fill="none" stroke="#2B5D96" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="92.8,222.0 86.8,218.9 86.8,225.1" fill="#2B5D96"/>
+<text x="76.4" y="238.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">8→3</text>
+<line x1="162.6" y1="82.0" x2="193.9" y2="82.0" stroke="#9E2B25" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="199.1,82.0 193.3,78.9 193.3,85.1" fill="#9E2B25"/>
+<text x="180.9" y="75.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">5→3</text>
+<line x1="257.1" y1="82.0" x2="288.5" y2="82.0" stroke="#9E2B25" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="293.7,82.0 287.9,78.9 287.9,85.1" fill="#9E2B25"/>
+<text x="275.4" y="75.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">3→8</text>
+<line x1="351.7" y1="82.0" x2="383.1" y2="82.0" stroke="#9E2B25" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="388.3,82.0 382.5,78.9 382.5,85.1" fill="#9E2B25"/>
+<text x="370.0" y="75.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">5→3</text>
+<line x1="446.3" y1="82.0" x2="477.7" y2="82.0" stroke="#9E2B25" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="482.9,82.0 477.1,78.9 477.1,85.1" fill="#9E2B25"/>
+<text x="464.6" y="75.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">8→5</text>
+<line x1="540.9" y1="82.0" x2="572.2" y2="82.0" stroke="#9E2B25" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="577.4,82.0 571.6,78.9 571.6,85.1" fill="#9E2B25"/>
+<text x="559.1" y="75.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">5→3</text>
+<line x1="150.8" y1="222.0" x2="170.3" y2="222.0" stroke="#2B5D96" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="175.5,222.0 169.7,218.9 169.7,225.1" fill="#2B5D96"/>
+<text x="163.1" y="215.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">3→5</text>
+<line x1="233.5" y1="222.0" x2="253.1" y2="222.0" stroke="#2B5D96" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="258.2,222.0 252.5,218.9 252.5,225.1" fill="#2B5D96"/>
+<text x="245.9" y="215.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">8→3</text>
+<line x1="316.2" y1="222.0" x2="335.8" y2="222.0" stroke="#2B5D96" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="341.0,222.0 335.2,218.9 335.2,225.1" fill="#2B5D96"/>
+<text x="328.6" y="215.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">3→5</text>
+<line x1="399.0" y1="222.0" x2="418.6" y2="222.0" stroke="#2B5D96" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="423.8,222.0 417.9,218.9 417.9,225.1" fill="#2B5D96"/>
+<text x="411.4" y="215.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">5→8</text>
+<line x1="481.8" y1="222.0" x2="501.3" y2="222.0" stroke="#2B5D96" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="506.5,222.0 500.7,218.9 500.7,225.1" fill="#2B5D96"/>
+<text x="494.1" y="215.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">3→5</text>
+<line x1="564.5" y1="222.0" x2="584.0" y2="222.0" stroke="#2B5D96" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="589.2,222.0 583.4,218.9 583.4,225.1" fill="#2B5D96"/>
+<text x="576.9" y="215.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">8→3</text>
+<path d="M 635.4 82.0 C 651.5 82.0, 651.5 141.0, 667.6 141.0" fill="none" stroke="#9E2B25" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="673.0,141.0 667.0,137.9 667.0,144.1" fill="#9E2B25"/>
+<text x="659.7" y="74.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">3→8</text>
+<path d="M 647.2 222.0 C 657.4 222.0, 657.4 163.0, 667.6 163.0" fill="none" stroke="#2B5D96" stroke-width="1.55" stroke-linecap="round"/>
+<polygon points="673.0,163.0 667.0,159.9 667.0,166.1" fill="#2B5D96"/>
+<text x="663.6" y="238.0" font-size="9.2" fill="#6B6B6B" text-anchor="middle" font-weight="normal" style="font-variant-numeric:tabular-nums">3→5</text>
+<rect x="12.0" y="129.0" width="54.0" height="46.0" rx="5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.9"/>
+<rect x="22.2" y="137.0" width="7.6" height="16.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 21.6 137.0 L 21.6 153.0 L 30.4 153.0 L 30.4 137.0" fill="none" stroke="#1A1A1A" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 34.6 143.0 L 34.6 153.0 L 43.4 153.0 L 43.4 143.0" fill="none" stroke="#1A1A1A" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 47.6 147.0 L 47.6 153.0 L 56.4 153.0 L 56.4 147.0" fill="none" stroke="#1A1A1A" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="39.0" y="168.0" font-size="10.8" fill="#1A1A1A" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">8, 0, 0</text>
+<rect x="674.0" y="129.0" width="54.0" height="46.0" rx="5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.9"/>
+<rect x="684.2" y="145.0" width="7.6" height="8.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 683.6 137.0 L 683.6 153.0 L 692.4 153.0 L 692.4 137.0" fill="none" stroke="#1A1A1A" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="697.2" y="145.0" width="7.6" height="8.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 696.6 143.0 L 696.6 153.0 L 705.4 153.0 L 705.4 143.0" fill="none" stroke="#1A1A1A" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 709.6 147.0 L 709.6 153.0 L 718.4 153.0 L 718.4 147.0" fill="none" stroke="#1A1A1A" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="701.0" y="168.0" font-size="10.8" fill="#1A1A1A" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">4, 4, 0</text>
+<rect x="106.6" y="59.0" width="54.0" height="46.0" rx="5" fill="#FBF2F1" stroke="#9E2B25" stroke-width="1.5"/>
+<rect x="116.8" y="77.0" width="7.6" height="6.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 116.2 67.0 L 116.2 83.0 L 125.0 83.0 L 125.0 67.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="129.8" y="73.0" width="7.6" height="10.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 129.2 73.0 L 129.2 83.0 L 138.0 83.0 L 138.0 73.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 142.2 77.0 L 142.2 83.0 L 151.0 83.0 L 151.0 77.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="133.6" y="98.0" font-size="10.8" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">3, 5, 0</text>
+<rect x="201.1" y="59.0" width="54.0" height="46.0" rx="5" fill="#FBF2F1" stroke="#9E2B25" stroke-width="1.5"/>
+<rect x="211.3" y="77.0" width="7.6" height="6.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 210.7 67.0 L 210.7 83.0 L 219.5 83.0 L 219.5 67.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="224.3" y="79.0" width="7.6" height="4.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 223.7 73.0 L 223.7 83.0 L 232.5 83.0 L 232.5 73.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="237.3" y="77.0" width="7.6" height="6.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 236.7 77.0 L 236.7 83.0 L 245.5 83.0 L 245.5 77.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="228.1" y="98.0" font-size="10.8" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">3, 2, 3</text>
+<rect x="295.7" y="59.0" width="54.0" height="46.0" rx="5" fill="#FBF2F1" stroke="#9E2B25" stroke-width="1.5"/>
+<rect x="305.9" y="71.0" width="7.6" height="12.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 305.3 67.0 L 305.3 83.0 L 314.1 83.0 L 314.1 67.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="318.9" y="79.0" width="7.6" height="4.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 318.3 73.0 L 318.3 83.0 L 327.1 83.0 L 327.1 73.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 331.3 77.0 L 331.3 83.0 L 340.1 83.0 L 340.1 77.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="322.7" y="98.0" font-size="10.8" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">6, 2, 0</text>
+<rect x="390.3" y="59.0" width="54.0" height="46.0" rx="5" fill="#FBF2F1" stroke="#9E2B25" stroke-width="1.5"/>
+<rect x="400.5" y="71.0" width="7.6" height="12.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 399.9 67.0 L 399.9 83.0 L 408.7 83.0 L 408.7 67.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 412.9 73.0 L 412.9 83.0 L 421.7 83.0 L 421.7 73.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="426.5" y="79.0" width="7.6" height="4.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 425.9 77.0 L 425.9 83.0 L 434.7 83.0 L 434.7 77.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="417.3" y="98.0" font-size="10.8" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">6, 0, 2</text>
+<rect x="484.9" y="59.0" width="54.0" height="46.0" rx="5" fill="#FBF2F1" stroke="#9E2B25" stroke-width="1.5"/>
+<rect x="495.1" y="81.0" width="7.6" height="2.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 494.5 67.0 L 494.5 83.0 L 503.3 83.0 L 503.3 67.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="508.1" y="73.0" width="7.6" height="10.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 507.5 73.0 L 507.5 83.0 L 516.3 83.0 L 516.3 73.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="521.1" y="79.0" width="7.6" height="4.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 520.5 77.0 L 520.5 83.0 L 529.3 83.0 L 529.3 77.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="511.9" y="98.0" font-size="10.8" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">1, 5, 2</text>
+<rect x="579.4" y="59.0" width="54.0" height="46.0" rx="5" fill="#FBF2F1" stroke="#9E2B25" stroke-width="1.5"/>
+<rect x="589.6" y="81.0" width="7.6" height="2.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 589.0 67.0 L 589.0 83.0 L 597.8 83.0 L 597.8 67.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="602.6" y="75.0" width="7.6" height="8.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 602.0 73.0 L 602.0 83.0 L 610.8 83.0 L 610.8 73.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="615.6" y="77.0" width="7.6" height="6.0" fill="#9E2B25" opacity="0.82"/>
+<path d="M 615.0 77.0 L 615.0 83.0 L 623.8 83.0 L 623.8 77.0" fill="none" stroke="#9E2B25" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="606.4" y="98.0" font-size="10.8" fill="#9E2B25" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">1, 4, 3</text>
+<rect x="94.8" y="199.0" width="54.0" height="46.0" rx="5" fill="#F1F5FA" stroke="#2B5D96" stroke-width="1.5"/>
+<rect x="104.9" y="213.0" width="7.6" height="10.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 104.3 207.0 L 104.3 223.0 L 113.1 223.0 L 113.1 207.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 117.3 213.0 L 117.3 223.0 L 126.1 223.0 L 126.1 213.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="130.9" y="217.0" width="7.6" height="6.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 130.3 217.0 L 130.3 223.0 L 139.2 223.0 L 139.2 217.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="121.8" y="238.0" font-size="10.8" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">5, 0, 3</text>
+<rect x="177.5" y="199.0" width="54.0" height="46.0" rx="5" fill="#F1F5FA" stroke="#2B5D96" stroke-width="1.5"/>
+<rect x="187.7" y="213.0" width="7.6" height="10.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 187.1 207.0 L 187.1 223.0 L 195.9 223.0 L 195.9 207.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="200.7" y="217.0" width="7.6" height="6.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 200.1 213.0 L 200.1 223.0 L 208.9 223.0 L 208.9 213.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 213.1 217.0 L 213.1 223.0 L 221.9 223.0 L 221.9 217.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="204.5" y="238.0" font-size="10.8" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">5, 3, 0</text>
+<rect x="260.2" y="199.0" width="54.0" height="46.0" rx="5" fill="#F1F5FA" stroke="#2B5D96" stroke-width="1.5"/>
+<rect x="270.5" y="219.0" width="7.6" height="4.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 269.9 207.0 L 269.9 223.0 L 278.7 223.0 L 278.7 207.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="283.5" y="217.0" width="7.6" height="6.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 282.9 213.0 L 282.9 223.0 L 291.7 223.0 L 291.7 213.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="296.5" y="217.0" width="7.6" height="6.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 295.9 217.0 L 295.9 223.0 L 304.7 223.0 L 304.7 217.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="287.2" y="238.0" font-size="10.8" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">2, 3, 3</text>
+<rect x="343.0" y="199.0" width="54.0" height="46.0" rx="5" fill="#F1F5FA" stroke="#2B5D96" stroke-width="1.5"/>
+<rect x="353.2" y="219.0" width="7.6" height="4.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 352.6 207.0 L 352.6 223.0 L 361.4 223.0 L 361.4 207.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="366.2" y="213.0" width="7.6" height="10.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 365.6 213.0 L 365.6 223.0 L 374.4 223.0 L 374.4 213.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="379.2" y="221.0" width="7.6" height="2.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 378.6 217.0 L 378.6 223.0 L 387.4 223.0 L 387.4 217.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="370.0" y="238.0" font-size="10.8" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">2, 5, 1</text>
+<rect x="425.8" y="199.0" width="54.0" height="46.0" rx="5" fill="#F1F5FA" stroke="#2B5D96" stroke-width="1.5"/>
+<rect x="436.0" y="209.0" width="7.6" height="14.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 435.4 207.0 L 435.4 223.0 L 444.2 223.0 L 444.2 207.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 448.4 213.0 L 448.4 223.0 L 457.2 223.0 L 457.2 213.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="462.0" y="221.0" width="7.6" height="2.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 461.4 217.0 L 461.4 223.0 L 470.2 223.0 L 470.2 217.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="452.8" y="238.0" font-size="10.8" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">7, 0, 1</text>
+<rect x="508.5" y="199.0" width="54.0" height="46.0" rx="5" fill="#F1F5FA" stroke="#2B5D96" stroke-width="1.5"/>
+<rect x="518.7" y="209.0" width="7.6" height="14.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 518.1 207.0 L 518.1 223.0 L 526.9 223.0 L 526.9 207.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="531.7" y="221.0" width="7.6" height="2.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 531.1 213.0 L 531.1 223.0 L 539.9 223.0 L 539.9 213.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M 544.1 217.0 L 544.1 223.0 L 552.9 223.0 L 552.9 217.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="535.5" y="238.0" font-size="10.8" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">7, 1, 0</text>
+<rect x="591.2" y="199.0" width="54.0" height="46.0" rx="5" fill="#F1F5FA" stroke="#2B5D96" stroke-width="1.5"/>
+<rect x="601.5" y="215.0" width="7.6" height="8.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 600.9 207.0 L 600.9 223.0 L 609.6 223.0 L 609.6 207.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="614.5" y="221.0" width="7.6" height="2.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 613.9 213.0 L 613.9 223.0 L 622.6 223.0 L 622.6 213.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<rect x="627.5" y="217.0" width="7.6" height="6.0" fill="#2B5D96" opacity="0.82"/>
+<path d="M 626.9 217.0 L 626.9 223.0 L 635.6 223.0 L 635.6 217.0" fill="none" stroke="#2B5D96" stroke-width="1.15" stroke-linejoin="round"/>
+<text x="618.2" y="238.0" font-size="10.8" fill="#2B5D96" text-anchor="middle" font-weight="bold" style="font-variant-numeric:tabular-nums">4, 1, 3</text>
+</svg>
