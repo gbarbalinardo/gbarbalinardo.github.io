@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Clocks That Repeat, and Clocks That Talk</title>
+    <title>Part 2: Clocks That Repeat, and Clocks That Talk</title>
 
     <meta name="description"
-          content="From Shor's quantum factoring interferometer to interacting attention flows in transformers and involutive slicing trees: two other ways to read clocks.">
-    <meta itemprop="name" content="Clocks That Repeat, and Clocks That Talk">
+          content="Part 2 stays in the clock shop of Part 1, turning commensurability and coupling knobs to connect Shor's quantum factoring, transformer attention, and slicing.">
+    <meta itemprop="name" content="Part 2: Clocks That Repeat, and Clocks That Talk">
     <meta itemprop="description"
-          content="From Shor's quantum factoring interferometer to interacting attention flows in transformers and involutive slicing trees: two other ways to read clocks.">
+          content="Part 2 stays in the clock shop of Part 1, turning commensurability and coupling knobs to connect Shor's quantum factoring, transformer attention, and slicing.">
     <meta itemprop="image" content="https://giuseppe.barbalinardo.com/img/note/primes/card-clocks.jpg">
     <meta property="og:url" content="https://giuseppe.barbalinardo.com/08-blog-clocks-shor.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Clocks That Repeat, and Clocks That Talk">
+    <meta property="og:title" content="Part 2: Clocks That Repeat, and Clocks That Talk">
     <meta property="og:description"
-          content="From Shor's quantum factoring interferometer to interacting attention flows in transformers and involutive slicing trees: two other ways to read clocks.">
+          content="Part 2 stays in the clock shop of Part 1, turning commensurability and coupling knobs to connect Shor's quantum factoring, transformer attention, and slicing.">
     <meta property="og:image" content="https://giuseppe.barbalinardo.com/img/note/primes/card-clocks.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Clocks That Repeat, and Clocks That Talk">
+    <meta name="twitter:title" content="Part 2: Clocks That Repeat, and Clocks That Talk">
     <meta name="twitter:description"
-          content="From Shor's quantum factoring interferometer to interacting attention flows in transformers and involutive slicing trees: two other ways to read clocks.">
+          content="Part 2 stays in the clock shop of Part 1, turning commensurability and coupling knobs to connect Shor's quantum factoring, transformer attention, and slicing.">
     <meta name="twitter:image" content="https://giuseppe.barbalinardo.com/img/note/primes/card-clocks.jpg">
 
     <meta name="keywords"
@@ -113,7 +113,7 @@
 
 	<header class="header-section">
 		<div class="header-wrap">
-			<h2 class="page-title">Clocks That Repeat,</h2>
+			<h2 class="page-title">Part 2: Clocks That Repeat,</h2>
 			<h2 class="page-title">and Clocks That Talk</h2>
 			<div class="header-nav">
 				<a href="index.html"><i class="fa fa-home"></i> Home</a>
@@ -137,24 +137,32 @@
 						<!-- .blog-content -->
 						<div class="entry-content">
 
-							<p>In the previous essay, we took the toolkit of equilibrium statistical mechanics (partition functions, Bose gases of harmonic modes, cubic-vertex trees, and thermal survival amplitudes) to the prime numbers. Because $\log 2, \log 3, \log 5, \ldots$ satisfy no whole-number relations, their turning arrows equidistribute ergodically like an incommensurate spectrum, scattering the complex-temperature branch points of $P(s) = \tfrac14$ across a band while yielding an exact statistical density formula.</p>
+							<p>Imagine a watchmaker's bench holding three kinds of clocks.</p>
 
-							<p>From a physicist's point of view, two natural knobs control what happens next. First, replace incommensurable mode frequencies with commensurable modular clocks that <em>do</em> share a finite period: instead of ergodic phase averaging, waves lock constructively by interference, which is the engine of Shor's quantum factoring algorithm. Second, turn on mode-to-mode coupling so the clocks <em>talk</em> to one another through a softmax interaction across layers: independent quasi-periodic motion gives way to collective synchronization and clustering, the statistical mechanics of interacting particles running inside deep transformers. Together with a geometric postscript on two-dimensional slicing trees, these are the two other regimes of a shop of clocks.</p>
+							<p>First come the prime clocks from <a href="06-blog-primes.html">Part 1</a>. Their hands turn at speeds $\log 2, \log 3, \log 5, \ldots$, oblivious to one another and incapable of sharing a common beat. Because they never repeat and never interact, their chained arrows drift evenly across every angle, scattering the branch points of $P(s) = \tfrac14$ across a band while obeying an exact statistical density law.</p>
 
-							<h2 style="margin-bottom: 20px;">Encryption on the logarithmic ruler</h2>
+							<p>Once you have built a physical picture that simple, a physicist's instinct is to reach for the knobs and break one rule at a time. First, break the lack of rhythm: put clocks on the bench that <em>do</em> repeat after a finite number of ticks, and watch ergodic drift collapse into sharp constructive wave interference. That is <strong>Shor's quantum factoring algorithm</strong>. Second, break their isolation: wire the clocks together so each hand feels where the others are pointing, and watch drifting arrows pull one another into synchronized factions. That is <strong>self-attention inside deep transformers</strong>.</p>
 
-							<p>In RSA encryption, you choose two large prime numbers $p$ and $q$, keep them secret, and publish their product $N = pq$. Anyone can lock a message using $N$ (along with a public exponent), while unlocking it uses private information derived from $p$ and $q$. On the logarithmic ruler from the previous post, multiplying $p$ by $q$ lays two sticks of lengths $\log p$ and $\log q$ end to end to reach $\log N$. Breaking the key by factoring means seeing only the far end of the combined bar and locating the hidden joint between the two sticks (Figure 1). For $N = 15$, trying every candidate joint takes a blink. In a real RSA-2048 key, each prime has roughly 300 decimal digits, and no known classical algorithm finds the joint in practical time. (To be exact, nobody has proved that breaking RSA is strictly equivalent to factoring $N$, only that factoring $N$ is enough to break it.)</p>
+							<p>In this second part, we follow what happens when those turning arrows repeat, when they couple to one another, and what all three cases say about the history ordinary numbers are built to erase.</p>
+
+							<h2 style="margin-bottom: 20px;">Factoring as a hidden seam</h2>
+
+							<p>Every time your browser opens an encrypted connection, modern public-key cryptography leans on an asymmetry you can already feel on a wooden ruler. In RSA encryption, you pick two large primes $p$ and $q$, keep both secret, and publish only their product $N = pq$. Anyone can lock a message using $N$ (together with a public exponent), while unlocking it requires private keys built from $p$ and $q$.</p>
+
+							<p>Picture that product on the logarithmic ruler from Part 1. Multiplying $p$ by $q$ lays two sticks of length $\log p$ and $\log q$ end to end to reach $\log N$. Publishing $N$ hands the world a single unmarked bar of total length $\log N$ with the joint painted over (Figure 1). Breaking the key by factoring means finding the hidden seam inside that bar. For $N = 15$, tapping every candidate joint takes a blink. For an RSA-2048 key, each prime runs roughly 300 decimal digits long, and no known classical algorithm locates the seam in practical time. (To be exact, nobody has proved that breaking RSA is strictly equivalent to factoring $N$, only that factoring $N$ is enough to break it.)</p>
 
 							<figure class="fig">
 								<img src="img/note/primes/key.svg" alt="A logarithmic ruler from 1 to 20. Top: sticks of length log 3 and log 5 laid end to end reach the mark 15. Bottom: a blank bar from 1 to 15 with every possible joint marked and the two lengths unknown." width="740" height="300" loading="lazy">
 								<figcaption class="fig-cap"><span class="fig-n">Figure 1.</span> A key on the logarithmic ruler. Top: multiplying 3 by 5 lays sticks of length $\log 3$ and $\log 5$ end to end to reach 15. Bottom: the published product shows only the total length; factoring means locating the hidden joint.</figcaption>
 							</figure>
 
-							<h2 style="margin-bottom: 20px;">Shor's algorithm: reading clocks that repeat</h2>
+							<h2 style="margin-bottom: 20px;">Shor's algorithm: clocks that repeat</h2>
 
-							<p>Peter Shor's 1994 quantum algorithm locates the joint without searching candidate divisors, turning factoring into a question of rhythm. Pick a base $a$ sharing no factor with $N$ (otherwise $\gcd(a, N)$ already hands you a factor) and list the remainders $a, a^2, a^3, \ldots \pmod N$. Because there are finitely many remainders, the sequence repeats with a smallest period $r$. A classical computer finds $r$ only by stepping through exponentially many powers; a quantum computer extracts $r$ as a frequency through interference.</p>
+							<p>In 1994, Peter Shor showed that a quantum computer does not hunt for the hidden seam at all. Instead, it listens for a chord.</p>
 
-							<p>Take $N = 15$ (30 with its trivial factor 2 removed) and pick base $a = 2$. The powers modulo 15 run $2, 4, 8, 1, 2, 4, 8, 1, \ldots$, repeating with period $r = 4$. The Chinese remainder labels from the wine riddle show where that period comes from. Write each remainder modulo 15 as the pair of its remainders modulo 3 and modulo 5:</p>
+							<p>Pick a base $a$ that shares no factor with $N$ (if it happens to share one, $\gcd(a, N)$ hands you the answer immediately) and track the remainders $a, a^2, a^3, \ldots \pmod N$. Because only finitely many remainders exist, the sequence must loop back with some smallest period $r$. On a classical machine, finding $r$ still requires stepping through exponentially many powers. On a quantum machine, $r$ is a frequency waiting to be heard by interference.</p>
+
+							<p>Watch it happen on $N = 15$ with base $a = 2$. The remainders modulo 15 march $2, 4, 8, 1, 2, 4, 8, 1, \ldots$, repeating every $r = 4$ ticks. The Chinese remainder labels from my grandfather's wine riddle in Part 1 reveal the clockwork inside: write each remainder modulo 15 as its pair of remainders modulo 3 and modulo 5.</p>
 
 							<table style="margin: 18px auto; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums;">
 								<tr style="border-bottom: 1px solid #DAD6CC; color: #6B6B6B;"><th style="padding: 4px 16px; font-weight: normal; text-align: right;">step $x$</th><th style="padding: 4px 16px; font-weight: normal; text-align: right;">$2^x \bmod 15$</th><th style="padding: 4px 16px; font-weight: normal; text-align: right;">$\bmod 3$</th><th style="padding: 4px 16px; font-weight: normal; text-align: right;">$\bmod 5$</th></tr>
@@ -164,11 +172,11 @@
 								<tr><td style="padding: 5px 16px; text-align: right;">4</td><td style="padding: 5px 16px; text-align: right;">1</td><td style="padding: 5px 16px; text-align: right;">1</td><td style="padding: 5px 16px; text-align: right;">1</td></tr>
 							</table>
 
-							<p>The mod-3 clock repeats every 2 steps and the mod-5 clock every 4 steps, completely independently. Inside multiplication modulo 15 run two smaller clocks, and the full period $r = 4$ is the least common multiple of their periods, the first tick where both clocks return to 1 together.</p>
+							<p>Inside multiplication modulo 15 tick two independent gears: a mod-3 clock repeating every 2 steps, and a mod-5 clock repeating every 4 steps. The combined period $r = 4$ is simply their least common multiple, the first tick where both gears strike 1 together.</p>
 
-							<p>Now hand the period-finding step to a quantum register. Eleven qubits hold one complex amplitude (an arrow) for each of $Q = 2^{11} = 2048$ ticks $x = 0, 1, \ldots, Q - 1$, initialized in an equal superposition. In a single coherent pass the machine computes $a^x \bmod N$ into a second register, entangling each tick $x$ with its remainder. Measuring the remainder register collapses the tick register onto only those $x$ sharing the observed remainder (say 2), leaving a periodic comb spaced exactly $r$ ticks apart: $x = 1, 5, 9, \ldots$.</p>
+							<p>Now put that rhythm on a quantum register. Eleven qubits carry one complex arrow (amplitude) for each of $Q = 2^{11} = 2048$ ticks $x = 0, 1, \ldots, Q - 1$, all initialized equally. In one coherent pass, the computer evaluates $a^x \bmod N$ into a second register, entangling every tick with its remainder. Measuring that remainder register collapses the tick register onto only the ticks that produced the observed value (say remainder 2), leaving a clean periodic comb spaced exactly $r$ ticks apart: $x = 1, 5, 9, \ldots$.</p>
 
-							<p>Next comes the quantum Fourier transform (QFT), an interferometer over the tick register. For each candidate output frequency $k \in \{0, \ldots, Q - 1\}$, the QFT sums one arrow per surviving tooth of the comb, rotating each successive arrow by $kr/Q$ of a full turn. By Feynman's rule, the probability of observing frequency $k$ is the squared length of the chained arrows. When $k$ is a multiple of $Q/r$, every step is a whole number of full turns: the arrows line up head to tail, the chain runs straight across the plane, and a sharp probability peak stands up. Everywhere else the chain curls into a polygon and cancels.</p>
+							<p>Next comes the quantum Fourier transform (QFT), an interferometer acting as a tuning fork over the surviving comb. For each candidate frequency $k \in \{0, \ldots, Q - 1\}$, the QFT chains one arrow per tooth of the comb, rotating each successive arrow by $kr/Q$ of a full turn. By Feynman's rule, the probability of reading out frequency $k$ is the squared length of that arrow chain. Whenever $k$ is an integer multiple of $Q/r$, every step is a whole number of full turns: the arrows lock head to tail, stretch across the plane, and build a tall probability spike. At every other frequency, the arrows curl into a closed polygon and erase themselves.</p>
 
 							<figure class="fig">
 								<canvas id="animShor" class="anim-canvas" width="740" height="300"></canvas>
@@ -177,27 +185,38 @@
 									<output id="shorKv">k = 0</output>
 									<button id="shorP" type="button">pause sweep</button>
 								</div>
-								<figcaption class="fig-cap"><span class="fig-n">Figure 2.</span> <span class="fig-live">live</span> The quantum Fourier transform as a chain of arrows. At multiples of $Q/r$ the arrows align, the chain stretches straight, and a peak stands in the spectrum; elsewhere the chain closes and cancels. Shown for $r = 4$ (the $N = 15$ example) with $Q = 256$ for visual clarity; the numerical runs below use $Q = 2048$.</figcaption>
+								<figcaption class="fig-cap"><span class="fig-n">Figure 2.</span> <span class="fig-live">live</span> The quantum Fourier transform as a chain of arrows. At multiples of $Q/r$ the arrows align, the chain runs out in one direction, and a sharp peak stands in the spectrum; elsewhere the chain closes and cancels. Shown for $r = 4$ (the $N = 15$ example) with $Q = 256$ for visual clarity; the numerical runs below use $Q = 2048$.</figcaption>
 								<noscript><div class="fig-cap">This figure is interactive; enable JavaScript to run it.</div></noscript>
 							</figure>
 
-							<p>In my $Q = 2048$ simulation for $N = 15, a = 2$, four peaks stand at $k = 0, 512, 1024, 1536$, each carrying exact probability 0.25. Just as in cold softmax and prime-hand dominance, one aligned configuration overwhelms every canceled rival.</p>
+							<p>In my $Q = 2048$ simulation for $N = 15$ and $a = 2$, four sharp peaks rise at $k = 0, 512, 1024, 1536$, each carrying exact probability $0.25$ while every other bin drops to zero. Compare that to the prime clock shop of Part 1: the mathematics of chained rotating arrows is identical, yet because modular clocks share a finite period, constructive interference replaces random drift with four clean resonant lines.</p>
 
-							<p>Measuring a lucky peak such as $k = 512$ gives the fraction $k/Q = 512/2048 = 1/4$, whose denominator recovers $r = 4$ (for general $r$ not dividing $Q$, continued fractions extract $r$ from the nearest convergent to $k/Q$). Everything after that is classical arithmetic. Because $2^4 \equiv 1 \pmod{15}$ and $r = 4$ is even, $N = 15$ divides $2^4 - 1 = (2^2 - 1)(2^2 + 1) = 3 \times 5$. Computing Euclidean greatest common divisors, $\gcd(3, 15) = 3$ and $\gcd(5, 15) = 5$, delivers the secret prime factors. The exact same gcd that ruled my grandfather's 8-5-3 wine pouring certifies the quantum output.</p>
+							<p>Measuring a lucky spike like $k = 512$ returns $k/Q = 512/2048 = 1/4$, whose denominator hands you $r = 4$. From that moment on, the quantum machine is done; the finish is pure classical arithmetic. Because $2^4 \equiv 1 \pmod{15}$ and $r = 4$ is even, $15$ divides $2^4 - 1 = (2^2 - 1)(2^2 + 1) = 3 \times 5$. Computing $\gcd(3, 15) = 3$ and $\gcd(5, 15) = 5$ breaks the key open. After all the superposition and wave interference, a billion-dollar quantum factoring machine hands its final verification to Euclid's greatest common divisor, the exact same rule that governed my grandfather's 8-5-3 wine riddle.</p>
 
-							<p>The remainder table also clarifies both failure modes of the classical post-processing. At half-period $x = r/2 = 2$, $2^2 = 4 \equiv 1 \pmod 3$ while $2^2 = 4 \equiv -1 \pmod 5$: the two prime clocks are caught out of step, so $2^2 - 1$ is divisible by 3 but not by 5. Two things can spoil that split, requiring a fresh random base $a$: either the period $r$ comes out odd (so there is no integer half-period $r/2$ at all), or $r$ is even yet $a^{r/2} \equiv -1 \pmod N$, meaning both prime clocks sit at $-1$ simultaneously (as happens for $N = 15, a = 14$, where $r = 2$ and $14^1 \equiv -1$). For any composite odd $N$ with at least two distinct prime factors, at least half of all coprime bases $a$ avoid both traps.</p>
+							<details class="fold">
+								<summary>Under the hood: Euler's totient, failed bases, and N = 21</summary>
 
-							<p>Even the periodic structure of Shor's clocks sits next door to Euler's product. For $N = pq$ (with distinct primes $p$ and $q$), the order $r$ of any coprime base always divides Euler's totient $\varphi(N) = (p - 1)(q - 1) = N(1 - 1/p)(1 - 1/q)$: the inverted Euler factors of $\zeta(1)$, kept for the primes dividing $N$, multiplying because divisibility by $p$ and divisibility by $q$ are independent. For $N = 15$, $\varphi(15) = 15 \cdot \tfrac23 \cdot \tfrac45 = 8$, and $r = 4$ divides 8. Zeta's clocks and Shor's clocks run on the same prime independence and diverge on commensurability: the prime frequencies $\log p$ have no common multiple so $P(\sigma + it)$ never repeats, whereas Shor's finite modular clocks share a finite least common multiple $r$ that interference can lock onto. (Dirichlet fused both kinds of clock in 1837 in his $L$-functions, twisting $n^{-s}$ by periodic modular characters; those are the functions covered by the generalized Riemann hypothesis.)</p>
+							<p>Why did $2^2 - 1 = 3$ split 15 cleanly? Look back at the table at half-period $x = r/2 = 2$: there $2^2 \equiv 1 \pmod 3$ while $2^2 \equiv -1 \pmod 5$. The two prime clocks are caught out of step, so $2^2 - 1$ is divisible by 3 and not by 5. Two bad-luck traps require drawing a fresh random base $a$: either $r$ is odd (no integer half-period exists), or $r$ is even yet $a^{r/2} \equiv -1 \pmod N$, meaning both prime clocks land on $-1$ together (as for $N = 15, a = 14$, where $r = 2$ and $14^1 \equiv -1$). For any odd composite with at least two distinct prime factors, at least half of all coprime bases avoid both traps.</p>
 
-							<p>Stepping up to $N = 21$ with $a = 2$ shows how finite-grid leakage behaves. Here $r = 6$, which does not divide $Q = 2048$. The target peaks sit at multiples of $2048/6 \approx 341.33$: only $k = 0$ and $k = 1024$ hit integer grid points (each with probability 0.167), while the four off-grid peaks smear across neighboring bins (peak height 0.114). Worse, my first simulated draw landed on the sharp peak $k = 1024$, where $1024/2048$ reduces to $1/2$ instead of $3/6$ because numerator 3 and period 6 share a common factor. Even that reduced guess $r' = 2$ happened to surrender $\gcd(2^1 + 1, 21) = 3$, though in general one simply re-runs.</p>
+							<p>Shor's modular clocks also stay close to Euler's product from Part 1. For $N = pq$, the period $r$ always divides Euler's totient $\varphi(N) = (p - 1)(q - 1) = N(1 - 1/p)(1 - 1/q)$, the inverted Euler factors of $\zeta(1)$ kept only for the primes dividing $N$ (for $N = 15$, $\varphi(15) = 8$, and $r = 4$ divides 8). Dirichlet fused both kinds of clock in 1837 inside his $L$-functions, twisting $n^{-s}$ by periodic modular characters; those are the functions covered by the generalized Riemann hypothesis.</p>
 
-							<p>Real hardware remains far behind simulation. Physical quantum processors have run simplified, compiled versions of Shor's circuit on tiny composites like 15 and 21, often relying on partial knowledge of the answer, and today's devices hold on the order of a thousand noisy physical qubits. Resource estimates for factoring RSA-2048 have dropped dramatically, from roughly 20 million noisy qubits over eight hours (Gidney and Ekerå, 2019) to under one million noisy qubits over roughly a week (Gidney, 2025), yet fault-tolerant machines at that scale remain years away.</p>
+							<p>Finally, stepping up to $N = 21$ with $a = 2$ shows finite-grid leakage when $r$ does not divide $Q$. Here $r = 6$, so target spikes fall at multiples of $2048/6 \approx 341.33$: only $k = 0$ and $k = 1024$ land cleanly on the grid (probability $0.167$ each), while the four off-grid peaks smear across neighboring bins (peak height $0.114$). My first simulated draw landed on $k = 1024$, where $1024/2048$ reduces to $1/2$ instead of $3/6$ because 3 and 6 share a factor. Even that reduced guess $r' = 2$ happened to yield $\gcd(2^1 + 1, 21) = 3$, though in practice one simply re-runs or uses continued fractions on off-grid peaks.</p>
+
+							</details>
+
+							<p>Of course, real hardware remains far behind the blackboard. Experimental quantum chips have run heavily compiled versions of Shor's circuit on tiny composites like 15 and 21, and today's processors hold roughly a thousand noisy physical qubits. Resource estimates for breaking RSA-2048 have fallen sharply, from about 20 million noisy qubits over eight hours (Gidney and Ekerå, 2019) to under one million noisy qubits over roughly a week (Gidney, 2025), yet fault-tolerant machines at that scale are still years away. Even so, the contrast with Part 1 is already clear. Switch the clocks from incommensurable to periodic, and the same turning arrows trade ergodic scatter for resonant factoring.</p>
 
 							<h2 style="margin-bottom: 20px;">Attention in motion: clocks that talk to each other</h2>
 
-							<p>The prime hands of $P(s) - \tfrac14$ rotate completely independently: the 2-hand never pulls on the 3-hand, which is why the branch-point statistics stay quasi-periodic and analytically tractable. Now contrast that with what happens when you apply transformer attention layer after layer.</p>
+							<p>Now go back to the prime clocks and break the <em>other</em> rule.</p>
 
-							<p>Treat network depth as continuous time and represent each token as a point on a sphere (or, in a two-dimensional toy model, on a circle). At every layer, each token shifts slightly toward the softmax-weighted average of all tokens, with inverse temperature $\beta$ setting selectivity: small $\beta$ averages broadly across the whole circle, while large $\beta$ attends tightly to nearest neighbors. Under these coupled flow equations, initially nearly evenly spaced tokens spontaneously cluster. In a 24-token simulation on the circle (starting from evenly spaced angles with small random jitter), by depth 20 the tokens collapse into 1 cluster at $\beta = 0.5$, 2 clusters at $\beta = 2$, and typically 4 clusters at $\beta = 9$. Wait long enough and even cold factions eventually coalesce into a single cluster, but higher $\beta$ creates long-lived metastable plateaus.</p>
+							<p>In Part 1, every prime hand in $P(s) - \tfrac14$ rotated in complete solitude: the 2-hand never tugged on the 3-hand, which is why Weyl's theorem held and the density formula came out exact. We also noticed that static softmax inside a transformer is a Boltzmann distribution over scores, with inverse temperature $\beta = 1/\sqrt{d}$.</p>
+
+							<p>In a real deep transformer, though, attention does not happen once and freeze. It runs layer after layer, dozens of times in a row, and at every layer the tokens move. After leaving crystal thermal transport to lead AI teams, I found it impossible to look at stacked self-attention without recognizing an old friend from condensed-matter physics: an interacting many-body system.</p>
+
+							<p>Treat layer depth as continuous time and place each token on a circle (the two-dimensional toy version of the high-dimensional sphere on which normalized embeddings live). At each step in depth, every token shifts slightly toward the softmax-weighted average of all tokens, with inverse temperature $\beta$ tuning how selective the pull is. Turn $\beta$ down (hot attention) and every token listens broadly across the whole circle; turn $\beta$ up (cold attention) and each token listens almost exclusively to its closest neighbors.</p>
+
+							<p>At that point the clocks behave as <strong>coupled oscillators</strong> pulling one another into alignment, a close relative of the Kuramoto model physicists use for flashing fireflies, phase-locking Josephson junctions, and ordering spins in a magnet. Mathematicians (including Borjan Geshkovski, Cyril Letrouit, Yury Polyanskiy, and Philippe Rigollet) have formalized self-attention in this exact language, proving that tokens cluster spontaneously as depth grows.</p>
 
 							<figure class="fig">
 								<canvas id="animFlow" class="anim-canvas" width="740" height="300"></canvas>
@@ -209,27 +228,54 @@
 									<button id="flowR" type="button">restart</button>
 									<button id="flowP" type="button">pause</button>
 								</div>
-								<figcaption class="fig-cap"><span class="fig-n">Figure 3.</span> <span class="fig-live">live</span> Tokens as interacting particles on a circle, with layer depth as time. Each dot drifts toward the softmax-weighted average of all dots. Small $\beta$ (hot attention) collapses everyone rapidly into one cluster; large $\beta$ (cold attention) freezes metastable factions that merge only slowly.</figcaption>
+								<figcaption class="fig-cap"><span class="fig-n">Figure 3.</span> <span class="fig-live">live</span> Tokens as interacting particles on a circle, with layer depth as time. Each dot drifts toward the softmax-weighted average of all dots. Small $\beta$ (hot attention) collapses everyone rapidly into one consensus cluster; large $\beta$ (cold attention) freezes long-lived metastable factions that merge only slowly.</figcaption>
 								<noscript><div class="fig-cap">This figure is interactive; enable JavaScript to run it.</div></noscript>
 							</figure>
 
-							<p>Mathematicians (notably Geshkovski, Letrouit, Polyanskiy, and Rigollet) have formalized self-attention in exactly this way, as an interacting particle system closely related to the Kuramoto model of coupled oscillators. Putting that system beside the prime clock shop makes the physical divide unmistakable. Uncoupled clocks with incommensurable speeds equidistribute smoothly without ever syncing; modular clocks with commensurable speeds sync cleanly into sharp interference peaks; and softmax-coupled clocks pull each other into collective clusters.</p>
+							<p>Watch the temperature knob in Figure 3. Start 24 tokens nearly evenly around the circle with a whisper of random jitter and let depth run to 20. At $\beta = 0.5$ (hot), everyone blurs rapidly into a single consensus cluster, erasing every distinction. At $\beta = 2$, the circle splits cleanly into two opposing camps. At $\beta = 9$ (cold), the tokens freeze into roughly four sharp clusters that linger for a long time before eventually merging.</p>
 
-							<h2 style="margin-bottom: 20px;">A geometric postscript: slicing history without infinite loops</h2>
+							<p>That separation of timescales is where real computation lives. Wait for infinite depth and even cold factions eventually collapse into one point, a phenomenon known in deep learning as oversmoothing. At finite depth, however, high $\beta$ holds distinct concepts apart as long-lived metastable islands, exactly the way a supercooled liquid or a glass holds structural domains long enough to remember its shape.</p>
 
-							<p>In the first essay we briefly met two-dimensional rectangular assemblies: boxes $(r, c)_n$ of area $n = rc$, joined horizontally by $+$ when heights match, and rotated by an axis transposition $T$ swapping rows and columns, $(r, c)_n^T = (c, r)_n$. Using only $+$ and $T$, vertical stacking is derived as $(A^T + B^T)^T$, and four unequal blocks build $(5, 6)_{30}$ via</p>
+							<h2 style="margin-bottom: 20px;">What the floor remembers: slicing history without infinite loops</h2>
 
-							<p style="text-align:center; margin:16px 0;">$$\Bigl(\bigl((2, 3)_6^T + (3, 4)_{12}\bigr)^T + \bigl((2, 1)_2 + (2, 5)_{10}\bigr)^T\Bigr)^T = (3 + 2, 6)_{30} = (5, 6)_{30}.$$</p>
+							<p>One question still hangs over both parts: how much of a construction history can survive inside a finished object, and when does keeping history stop making sense?</p>
 
-							<p>Look closely at what happens if you try to assign every construction history an integer address, just as we counted multiplication trees $g_T(n)$. Consider three strips of height 3: $A = (3, 1)_3$, $B = (3, 2)_6$, and $C = (3, 3)_9$. Both $(A + B) + C$ and $A + (B + C)$ produce the exact same finished $3 \times 6$ rectangle with identical cells and identical vertical seams. Even inspecting every tile of the finished drawing cannot distinguish them. Yet the first assembly built an intermediate $3 \times 3$ block of area 9, while the second built an intermediate $3 \times 5$ block of area 15. A slicing tree records that difference and can assign them separate addresses.</p>
+							<p>In Part 1, we turned unevaluated multiplication into a wooden-tile workshop: a product $r \times c = n$ becomes a rectangle $(r, c)_n$, horizontal glue $+$ joins two equal-height blocks side by side, and a transpose $T$ flips rows and columns, $(r, c)_n^T = (c, r)_n$. Vertical stacking needs no extra symbol, because $(A^T + B^T)^T$ turns both blocks, glues them sideways, and turns the finished slab back upright.</p>
 
-							<p>Meanwhile, the transpose involution $(A^T)^T = A$ acts as the exact boundary between finite and infinite degeneracy. Without cancellation, wrapping any block in $TT$ generates infinitely many histories of the same area. With $(A^T)^T = A$, outer pairs cancel:</p>
+							<p>Now lay three strips of height 3 side by side: $A = (3, 1)_3$, $B = (3, 2)_6$, and $C = (3, 3)_9$. Compare two assembly recipes:</p>
 
-							<p style="text-align:center; margin:16px 0;">$$(A^T + B)^{TT} = A^T + B,$$</p>
+							<p style="text-align:center; margin:16px 0;">$$(A + B) + C \qquad \text{and} \qquad A + (B + C).$$</p>
 
-							<p>while the inner swap on $A$ stays visible because it was required before the join. Because every join strictly increases area and every subassembly carries at most one uncancelled outer swap, every area $n$ admits only finitely many reduced slicing histories. Just like the four corners of our multiplication square, choosing which moves cancel (consecutive transpositions, reassociations, or mirror flips) defines a clean lattice of geometric entropies, bridging multiplicative factorizations with additive joins.</p>
+							<p>Look at the finished $3 \times 6$ tiled floor. Every unit square lands at the exact same coordinate; both vertical seams fall in the exact same places. Even inspecting the floor with a microscope cannot tell you which recipe the builder followed. Yet the workshop history was genuinely different: the first builder first created a $3 \times 3$ square of area 9, while the second first created a $3 \times 5$ slab of area 15. Just like the parenthesizations $(2 \cdot 3) \cdot 5$ and $2 \cdot (3 \cdot 5)$ in Part 1, the slicing tree preserves that unseen intermediate state, assigning the two recipes distinct addresses.</p>
 
-							<p><em>Companion to <a href="06-blog-primes.html">The Riemann Hypothesis and a Function Whose Zeros Scatter</a>. Full paper: <a href="https://doi.org/10.5281/zenodo.21252898">Prime-Leaf Tree Theory</a>. Code and data: <a href="https://github.com/gbarbalinardo/primeleaf">github.com/gbarbalinardo/primeleaf</a>.</em></p>
+							<p>There is, however, one subtle trap when you try to count all histories of a given area $n$. If <em>every</em> written move counted as new history, you could flip a single tile over twice, four times, six times ($A^{TT}, A^{TTTT}, \ldots$) and generate infinitely many histories without ever adding a piece. The configurational entropy would blow up immediately.</p>
+
+							<p>The fix is as clean as a physical symmetry rule: declare that two consecutive transpositions cancel, $(A^T)^T = A$. Watch what that rule remembers and what it erases in a nested build:</p>
+
+							<p style="text-align:center; margin:16px 0;">$$(A^T + B)^{TT} = A^T + B.$$</p>
+
+							<p>The outer double-flip disappears because turning a finished slab over and right back leaves no physical mark in the world. The inner flip on $A$ survives, because $A$ had to be rotated <em>before</em> the glue met $B$; you can still see its scar in the seam. Because every join strictly increases area and every subassembly carries at most one uncancelled outer flip, every area $n$ suddenly has a finite count of histories $g_{\mathrm{slice}}(n)$, and as we saw in Part 1, that count cleanly separates primes (which build only 1D strips) from composites (which open 2D interiors).</p>
+
+							<h2 style="margin-bottom: 20px;">Three regimes, one shop of clocks</h2>
+
+							<p>Putting both parts side by side collects all three systems into one table. Analytic number theory, quantum factoring, and deep attention models differ by just two physical knobs: whether the clock frequencies share a common beat, and whether the arrows interact.</p>
+
+							<table style="margin: 18px auto; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums;">
+								<tr style="border-bottom: 1px solid #DAD6CC; color: #6B6B6B;"><th style="padding: 4px 16px; font-weight: normal; text-align: left;">regime</th><th style="padding: 4px 16px; font-weight: normal; text-align: left;">physical rule</th><th style="padding: 4px 16px; font-weight: normal; text-align: left;">what the arrows do</th><th style="padding: 4px 16px; font-weight: normal; text-align: left;">what emerges</th></tr>
+								<tr><td style="padding: 5px 16px; text-align: left;"><strong>Prime clocks</strong> (Part 1)</td><td style="padding: 5px 16px; text-align: left;">uncoupled, incommensurable speeds ($\log p$)</td><td style="padding: 5px 16px; text-align: left;">wander the dial evenly forever (Weyl equidistribution)</td><td style="padding: 5px 16px; text-align: left;">scattered branch points of $P(s) = \tfrac14$, exact density $D(\sigma)$, composite quasicrystal diffraction</td></tr>
+								<tr><td style="padding: 5px 16px; text-align: left;"><strong>Shor's modular clocks</strong> (Part 2)</td><td style="padding: 5px 16px; text-align: left;">uncoupled, commensurable finite period $r$</td><td style="padding: 5px 16px; text-align: left;">lock head-to-tail at multiples of $Q/r$ and cancel elsewhere</td><td style="padding: 5px 16px; text-align: left;">sharp QFT interference peaks that hand $r$ to Euclid's gcd to factor $N$</td></tr>
+								<tr><td style="padding: 5px 16px; text-align: left;"><strong>Transformer attention</strong> (Part 2)</td><td style="padding: 5px 16px; text-align: left;">coupled via softmax at inverse temperature $\beta$</td><td style="padding: 5px 16px; text-align: left;">pull neighbors toward a weighted mean (Kuramoto-like flow)</td><td style="padding: 5px 16px; text-align: left;">spontaneous clustering and long-lived metastable concept islands across depth</td></tr>
+							</table>
+
+							<p>All three regimes, and my grandfather's wine cellar before them, circle around the same trade-off in statistical physics: remembering a path versus summarizing an outcome.</p>
+
+							<p>Ordinary arithmetic, like equilibrium thermodynamics, is built to forget. It collapses twelve assembly trees into the bare integer 30, flattens two distinct tilings into one $3 \times 6$ rectangle, and summarizes trillions of molecular collisions with a single temperature. That compression is why arithmetic and thermodynamics work at all.</p>
+
+							<p>When you hold on to the history instead, familiar numbers open up into physical systems. Keep multiplication's binary trees, and the primes stop behaving like a harmonic crystal and act as a glassy bootstrap gas with a Hagedorn wall, composite quasicrystal Bragg peaks, and branch points crossing into Riemann's critical strip. Give the clocks a finite period, and the same turning arrows run a quantum factoring interferometer that still hands its last check to the cellar's greatest common divisor. Wire the clocks together with softmax weights, and tokens synchronize into metastable clusters across transformer depth.</p>
+
+							<p>I started this project as a condensed-matter physicist tinkering with a puzzle from number theory, using multiple AI systems alongside my own calculations and code to test every guess against computation. What stuck with me is how far the bench tools of statistical mechanics travel once you carry them next door: partition functions, phase transitions, diffraction, and coupled oscillators showed up under every floor we lifted.</p>
+
+							<p><em>Return to <a href="06-blog-primes.html">Part 1: The Riemann Hypothesis and a Function Whose Zeros Scatter</a>. Full paper: <a href="https://doi.org/10.5281/zenodo.21252898">Prime-Leaf Tree Theory</a>. Code and data (v0.3.0): <a href="https://github.com/gbarbalinardo/primeleaf">github.com/gbarbalinardo/primeleaf</a>.</em></p>
 
 							<!-- Optional closing line; uncomment to use:
 							<p><em>This work, paper included, was developed with multiple AI systems; how that workflow works is a story for a future post.</em></p>
