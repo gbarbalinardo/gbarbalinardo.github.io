@@ -88,17 +88,18 @@
 			$filterBar.append($btn);
 		});
 
-		$filterBar.on('click', '.archive-filter-btn', function() {
-			var selected = $(this).attr('data-filter');
-			$filterBar.find('.archive-filter-btn')
-				.removeClass('active')
-				.attr('aria-pressed', 'false');
-			$(this).addClass('active').attr('aria-pressed', 'true');
+		var currentFilter = 'all';
+		var $searchInput = $('#archive-search');
+		var $emptyState = $('#archive-empty');
 
+		function applyArchiveFilters() {
+			var q = ($searchInput.val() || '').trim().toLowerCase();
 			var shown = 0;
 			$cards.each(function() {
 				var $c = $(this);
-				var match = matchesFilter($c, selected);
+				var catMatch = matchesFilter($c, currentFilter);
+				var textMatch = !q || $c.text().toLowerCase().indexOf(q) !== -1;
+				var match = catMatch && textMatch;
 				$c.toggleClass('is-hidden', !match);
 				if (match) {
 					shown++;
@@ -108,7 +109,23 @@
 			if ($count.length) {
 				$count.text(shown + (shown === 1 ? ' item' : ' items'));
 			}
+			if ($emptyState.length) {
+				$emptyState.toggleClass('show', shown === 0);
+			}
+		}
+
+		$filterBar.on('click', '.archive-filter-btn', function() {
+			currentFilter = $(this).attr('data-filter');
+			$filterBar.find('.archive-filter-btn')
+				.removeClass('active')
+				.attr('aria-pressed', 'false');
+			$(this).addClass('active').attr('aria-pressed', 'true');
+			applyArchiveFilters();
 		});
+
+		if ($searchInput.length) {
+			$searchInput.on('input', applyArchiveFilters);
+		}
 	}
 
 	/*------------------

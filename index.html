@@ -41,6 +41,45 @@
     <link rel="stylesheet" href="css/magnific-popup.css">
     <link rel="stylesheet" href="css/animate.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Giuseppe Barbalinardo",
+      "honorificSuffix": "Ph.D.",
+      "url": "https://giuseppe.barbalinardo.com/",
+      "image": "https://giuseppe.barbalinardo.com/img/site/profile-new.jpg",
+      "jobTitle": "Vice President of Data Science and Artificial Intelligence",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Tonal",
+        "url": "https://www.tonal.com"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of California, Davis"
+      },
+      "knowsAbout": [
+        "Materials Physics",
+        "Nanoscale Thermal Transport",
+        "Semiconductors",
+        "Computational Chemistry",
+        "Machine-Learned Interatomic Potentials",
+        "Artificial Intelligence",
+        "Connected Hardware",
+        "Sensors",
+        "Robotics",
+        "Digital Health"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/giuseppe-barbalinardo-phd-887a3586/",
+        "https://github.com/gbarbalinardo",
+        "https://scholar.google.com/citations?user=moQOCykAAAAJ&hl=en",
+        "https://substack.barbalinardo.com/"
+      ]
+    }
+    </script>
 </head>
 <body>
 
@@ -306,7 +345,10 @@
 
         <div class="archive-toolbar">
             <div class="archive-filters" id="archive-filters" role="group" aria-label="Filter publications, talks, and patents"></div>
-            <span class="archive-count" id="archive-count">36 items</span>
+            <div class="archive-controls-right">
+                <input type="search" id="archive-search" class="archive-search" placeholder="Search works..." aria-label="Search publications, talks, and patents">
+                <span class="archive-count" id="archive-count">36 items</span>
+            </div>
         </div>
 
         <div class="blog-grid" id="blog-grid">
@@ -331,6 +373,7 @@
             <article class="blog-card-col" data-featured="true" data-category="talk">
                 <div class="single-blog-item">
                     <div class="blog-item-thumb">
+                        <span class="featured-badge">Selected</span>
                         <a href="https://ctostudio.com/bio/giuseppe-barbalinardo/" class="thumb-link" target="_blank" rel="noopener noreferrer">
                             <img src="img/cards/cto-studio.jpg" alt="CTO Studio interview with Giuseppe Barbalinardo: Finding the Body's Operating System" loading="lazy" decoding="async">
                         </a>
@@ -349,6 +392,7 @@
             <article class="blog-card-col" data-featured="true" data-category="talk">
                 <div class="single-blog-item">
                     <div class="blog-item-thumb">
+                        <span class="featured-badge">Selected</span>
                         <a href="https://medium.com/@databricksbricklounge/the-operating-system-of-the-human-body-what-tonal-learned-turning-300-billion-pounds-into-a-coach-fc9237c154db" class="thumb-link" target="_blank" rel="noopener noreferrer">
                             <img src="img/cards/brick-lounge.jpg" alt="The Brick Lounge: Tonal's closed feedback loop from 50 Hz auto-spotter to 12-month training plans" loading="lazy" decoding="async">
                         </a>
@@ -403,6 +447,7 @@
             <article class="blog-card-col" data-domain="materials" data-featured="true" data-category="publication">
                 <div class="single-blog-item">
                     <div class="blog-item-thumb">
+                        <span class="featured-badge">Selected</span>
                         <a href="https://www.sciencedirect.com/science/article/abs/pii/S001046552600264X" class="thumb-link" target="_blank" rel="noopener noreferrer">
                             <img src="img/cards/kaldo2.jpg" alt="kALDo 2.0: scalable thermal transport from first principles and machine learning potentials" loading="lazy" decoding="async">
                         </a>
@@ -637,6 +682,7 @@
             <article class="blog-card-col" data-domain="materials" data-featured="true" data-category="publication">
                 <div class="single-blog-item">
                     <div class="blog-item-thumb">
+                        <span class="featured-badge">Selected</span>
                         <a href="https://pubs.aip.org/aip/jap/article/136/22/221101/3325173/Elastic-moduli-and-thermal-conductivity-of-quantum" class="thumb-link" target="_blank" rel="noopener noreferrer">
                             <img src="img/cards/qubit.jpg" alt="Elastic moduli and thermal conductivity of quantum materials at finite temperature" loading="lazy" decoding="async">
                         </a>
@@ -745,6 +791,7 @@
             <article class="blog-card-col" data-domain="materials" data-featured="true" data-category="publication">
                 <div class="single-blog-item">
                     <div class="blog-item-thumb">
+                        <span class="featured-badge">Selected</span>
                         <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.127.025902" class="thumb-link" target="_blank" rel="noopener noreferrer">
                             <img src="img/cards/cnt.png" alt="Ultrahigh Convergent Thermal Conductivity of Carbon Nanotubes from Comprehensive Atomistic Modeling" loading="lazy" decoding="async">
                         </a>
@@ -799,6 +846,7 @@
             <article class="blog-card-col" data-domain="materials" data-featured="true" data-category="publication">
                 <div class="single-blog-item">
                     <div class="blog-item-thumb">
+                        <span class="featured-badge">Selected</span>
                         <a href="https://www.nature.com/articles/s41467-019-11572-4" class="thumb-link" target="_blank" rel="noopener noreferrer">
                             <img src="img/cards/heat-flows.jpg" alt="Modeling heat transport in crystals and glasses from a unified lattice-dynamical approach" loading="lazy" decoding="async">
                         </a>
@@ -958,6 +1006,7 @@
                 </div>
             </article>
         </div>
+        <p class="archive-empty" id="archive-empty">No matching works found. Try clearing your search or switching category.</p>
 
         <!-- hidden card, kept for the archive:
         <article class="blog-card-col" data-category="publication">
