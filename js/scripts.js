@@ -2,138 +2,120 @@
 	'use strict';
 
 	/*------------------
-		Preloder
-	--------------------*/
-	$(window).on('load', function() {
-		$('#preloader').delay(550).fadeOut('slow');
-		$('body').delay(550).css({
-			'overflow': 'visible'
-		});
-	});
-
-
-	/*------------------
 		Navigation
 	--------------------*/
 	$('.menu-list').onePageNav();
+
+	function closeMenu() {
+		$('.mainmenu').removeClass('active');
+		$('.nav-switch').removeClass('active').attr('aria-expanded', 'false');
+	}
+
 	$('.nav-switch').on('click', function(event) {
-		$('.mainmenu').toggleClass('active');
-		$(this).toggleClass('active');
+		var isOpen = $('.mainmenu').toggleClass('active').hasClass('active');
+		$(this).toggleClass('active', isOpen).attr('aria-expanded', isOpen ? 'true' : 'false');
 		event.preventDefault();
-	});
-
-
-	/*------------------
-		PROGRESS BAR
-	--------------------*/
-	$('.progress-bar-style').each(function() {
-		var progress = $(this).data("progress");
-		var prog_width = progress + '%';
-		if (progress <= 100) {
-			$(this).append('<div class="bar-inner" style="width:' + prog_width + '"><span></span></div>');
-		}
-		else {
-			$(this).append('<div class="bar-inner" style="width:100%"><span></span></div>');
+	}).on('keydown', function(event) {
+		if (event.key === 'Enter' || event.key === ' ') {
+			$(this).trigger('click');
+			event.preventDefault();
 		}
 	});
 
-
-	/*------------------
-		ISOTOP JS
-	--------------------*/
-	$(window).on('load', function() {
-		var grid_container = $('.portfolio_container'),
-			grid_item = $('.grid-item');
-		grid_container.imagesLoaded(function() {
-			grid_container.isotope({
-				itemSelector: '.grid-item',
-				layoutMode: 'masonry'
-			});
-		});
-		$('.portfolio-filter li').on('click', function(e) {
-			$('.portfolio-filter li.active').removeClass('active');
-			$(this).addClass('active');
-			var selector = $(this).attr('data-filter');
-			grid_container.isotope({
-				filter: selector
-			});
-			return false;
-			e.preventDefault();
-		});
+	$('.mainmenu a').on('click', function() {
+		closeMenu();
 	});
 
+	$(document).on('keydown', function(e) {
+		if (e.key === 'Escape') {
+			closeMenu();
+		}
+	});
+
+	$(document).on('click', function(e) {
+		if ($('.mainmenu').hasClass('active') &&
+			!$(e.target).closest('.mainmenu, .nav-switch').length) {
+			closeMenu();
+		}
+	});
 
 	/*------------------
-		MAGNIDIC POPUP
+		MAGNIFIC POPUP
 	--------------------*/
 	$('.work-zoom').magnificPopup({
 		type: 'inline',
-		removalDelay: 400
+		removalDelay: 350,
+		mainClass: 'mfp-fade'
 	});
 
-
 	/*------------------
-		Review Carousel
+		ARCHIVE FILTERS
 	--------------------*/
-	$('#testimonel-carousel').owlCarousel({
-		dots: false,
-		nav: true,
-		loop: true,
-		smartSpeed: 700,
-		navText: ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],
-		items: 1
-	});
+	var $filterBar = $('#archive-filters');
+	var $cards = $('#blog-grid .blog-card-col');
+	var $count = $('#archive-count');
 
-
-	/*------------------
-		Contact Form
-	--------------------*/
-	$('#contact-form').on('submit', function() {
-		var send_btn = $('#send-form'),
-			form = $(this),
-			formdata = $(this).serialize(),
-			chack = $('#form-chack');
-			send_btn.text('Wait...');
-
-		function reset_form(){
-		 	$("#name").val('');
-			$("#email").val('');
-			$("#massage").val('');
+	if ($filterBar.length && $cards.length) {
+		function matchesFilter($c, key) {
+			if (key === 'all') return true;
+			if (key === 'selected') return $c.attr('data-featured') === 'true';
+			if (key === 'materials') return $c.attr('data-domain') === 'materials';
+			return $c.attr('data-category') === key;
 		}
 
-		$.ajax({
-			url:  $(form).attr('action'),
-			type: 'POST',
-			data: formdata,
-			success : function(text){
-				if (text == "success"){
-					send_btn.addClass('done');
-					send_btn.text('Success');
-					setTimeout(function() {
-						reset_form();
-						send_btn.removeClass('done');
-						send_btn.text('Massage');
-					}, 2500);
+		var categories = [
+			{ key: 'all', label: 'All' },
+			{ key: 'selected', label: 'Selected' },
+			{ key: 'materials', label: 'Materials & Physics' },
+			{ key: 'talk', label: 'Talks & Podcasts' },
+			{ key: 'patent', label: 'Patents' },
+			{ key: 'blog', label: 'Blog & Code' }
+		];
+
+		$filterBar.empty();
+		$.each(categories, function(_, cat) {
+			var n = 0;
+			$cards.each(function() {
+				if (matchesFilter($(this), cat.key)) n++;
+			});
+			var $btn = $('<button type="button" class="archive-filter-btn"></button>')
+				.attr('data-filter', cat.key)
+				.attr('aria-pressed', cat.key === 'all' ? 'true' : 'false')
+				.text(cat.label + ' (' + n + ')');
+			if (cat.key === 'all') {
+				$btn.addClass('active');
+			}
+			$filterBar.append($btn);
+		});
+
+		$filterBar.on('click', '.archive-filter-btn', function() {
+			var selected = $(this).attr('data-filter');
+			$filterBar.find('.archive-filter-btn')
+				.removeClass('active')
+				.attr('aria-pressed', 'false');
+			$(this).addClass('active').attr('aria-pressed', 'true');
+
+			var shown = 0;
+			$cards.each(function() {
+				var $c = $(this);
+				var match = matchesFilter($c, selected);
+				$c.toggleClass('is-hidden', !match);
+				if (match) {
+					shown++;
+					$c.find('.single-blog-item').css({ visibility: 'visible', opacity: 1 });
 				}
-				else {
-					reset_form();
-					send_btn.addClass('error');
-					send_btn.text('Error');
-					setTimeout(function() {
-						send_btn.removeClass('error');
-						send_btn.text('Massage');
-					}, 5000);
-				}
+			});
+			if ($count.length) {
+				$count.text(shown + (shown === 1 ? ' item' : ' items'));
 			}
 		});
-		return false;
-	});
-
+	}
 
 	/*------------------
 		WOW JS
 	--------------------*/
-	new WOW().init();
-
+	if (typeof WOW === 'function') {
+		new WOW().init();
+	}
 
 })(jQuery);
