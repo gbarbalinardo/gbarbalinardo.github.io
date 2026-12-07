@@ -1634,6 +1634,9 @@ img {
 .portfolio-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
+  position: relative;
+  opacity: 1;
   background: #fff;
   border-radius: 5px;
   overflow: hidden;

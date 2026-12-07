@@ -42,7 +42,7 @@
 	/*------------------
 		MAGNIFIC POPUP
 	--------------------*/
-	$('.work-zoom').magnificPopup({
+	$('.portfolio-modal-trigger, .work-zoom').magnificPopup({
 		type: 'inline',
 		removalDelay: 350,
 		mainClass: 'mfp-fade'
