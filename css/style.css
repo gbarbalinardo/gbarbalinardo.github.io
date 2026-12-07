@@ -2042,3 +2042,27 @@ img {
 .post-single .entry-content img {
   border-radius: 4px;
 }
+
+/* Inline Editorial Links & Portfolio Modal Button Row */
+.about-text p a,
+.service-item p a {
+  color: #111;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(0, 0, 0, 0.3);
+  transition: text-decoration-color 0.2s ease;
+}
+.about-text p a:hover,
+.service-item p a:hover {
+  text-decoration-color: #000;
+}
+.popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.popup-actions .site-btn {
+  margin-left: 0;
+}
