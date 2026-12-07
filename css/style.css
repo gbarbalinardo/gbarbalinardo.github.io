@@ -2066,3 +2066,56 @@ img {
 .popup-actions .site-btn {
   margin-left: 0;
 }
+
+/* ===================================
+  16. Mobile & Hero Geometry Fix (Respects Fixed Left Bar)
+====================================== */
+.intro-bg {
+  background-position: center center;
+}
+.intro-inner {
+  left: 60px;
+  width: calc(100% - 60px);
+}
+.intro-inner .intro-content .container {
+  padding-left: 28px;
+  padding-right: 28px;
+  width: 100%;
+  max-width: 1120px;
+}
+.mainmenu.active {
+  left: 60px;
+}
+
+@media only screen and (max-width: 767px) {
+  .intro-inner {
+    left: 45px;
+    width: calc(100% - 45px);
+  }
+  .intro-inner .intro-content .container {
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+  }
+  .intro-bg:after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.64) 0%, rgba(0, 0, 0, 0.58) 55%, rgba(0, 0, 0, 0.74) 100%);
+  }
+  .hero-kicker {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .intro-inner .intro-content h1 {
+    font-size: clamp(23px, 6.2vw, 32px);
+    line-height: 1.28;
+  }
+  .hero-scroll {
+    margin-top: 28px;
+    padding: 9px 20px;
+    font-size: 10.5px;
+  }
+  .mainmenu.active {
+    left: 45px;
+  }
+}
