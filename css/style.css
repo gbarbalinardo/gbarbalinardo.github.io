@@ -1651,12 +1651,13 @@ img {
 .portfolio-card-media {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: #f4f4f4;
+  background: #f0f0f0;
+  border-bottom: 1px solid #e6e6e6;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 24px;
+  padding: 28px;
 }
 .portfolio-card-media img {
   max-width: 82%;
@@ -1991,4 +1992,34 @@ img {
     width: 100%;
     justify-content: space-between;
   }
+}
+
+/* Portfolio Eyebrow & Blog Article Reading Polish */
+.portfolio-kicker {
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #777;
+  margin-bottom: 6px;
+}
+.post-single .entry-content {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.post-single .entry-content p {
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: #3c3c3c;
+  margin-bottom: 22px;
+}
+.post-single .entry-content h3,
+.post-single .entry-content h4 {
+  color: #1c1e22;
+  margin-top: 32px;
+  margin-bottom: 14px;
+}
+.post-single .entry-content img {
+  border-radius: 4px;
 }
