@@ -169,7 +169,7 @@
 
 							<p>What would you bet if I gave you a hundred disks? I'd still take a single 2 on one side, even if I had to give you <strong>every other split</strong>. My chance of winning is just over 50 percent ($100/197 \approx 50.76\%$).</p>
 
-							<p>At first glance that looks like a harmless card trick about parentheses. It isn't. Ordinary arithmetic throws away <em>how</em> a number was assembled—$2 \times 8$ and $4 \times 4$ both vanish into 16. In <a href="06-blog-primes.html">Part 1</a> and <a href="08-blog-clocks-shor.html">Part 2</a> (and <a href="https://github.com/gbarbalinardo/primeleaf"><em>Prime-Leaf Tree Theory</em></a>), I kept those assembly instructions. Each prime sits at a leaf, each multiplication makes a fork, and the last multiplication sits at the root. We're back in the same workshop.</p>
+							<p>At first glance that looks like a harmless card trick about parentheses. It isn't. Ordinary arithmetic throws away <em>how</em> a number was assembled: $2 \times 8$ and $4 \times 4$ both vanish into 16. In <a href="06-blog-primes.html">Part 1</a> and <a href="08-blog-clocks-shor.html">Part 2</a> (and <a href="https://github.com/gbarbalinardo/primeleaf"><em>Prime-Leaf Tree Theory</em></a>), I kept those assembly instructions. Each prime sits at a leaf, each multiplication makes a fork, and the last multiplication sits at the root. We're back in the same workshop.</p>
 
 							<p>What surprised me in this new paper is how far that single crooked deck reaches. The exact same combinatorial pinch that rigs our bet on 16 turns out to govern <strong>four different corners of physics and mathematics at once</strong>: how quantum entanglement bottlenecks across a cut, how fast a quantum tree can relax, where prime-sum branch cuts cross Riemann's critical line to hit half the zeta zeros, and how two completely different physical deformations collapse onto the universal Airy curve before splitting apart by nearly $53^\circ$ in the complex plane.</p>
 
@@ -191,7 +191,7 @@
 
 							<figure class="fig">
 								<img src="img/note/catalan/02_root_cut_entanglement.png" alt="Cutting 16 (all 2s) vs 210 (2x3x5x7) at the root, alongside a 100-prime bar chart comparing naive state-counting (69.31 nats) against the actual square-root Catalan bottleneck (17.75 nats) and bosonic area law (2.85 nats)." loading="lazy">
-								<figcaption class="fig-cap"><span class="fig-n">Figure 2.</span> Same woodwork, different writing. On the left, keeping the tree shapes identical while changing identical 2s to distinct primes $2,3,5,7$ lifts root-cut entanglement from $1.055$ to $2.522$ nats. On the right, at $k = 100$ distinct primes, Catalan odds bottleneck entanglement down to $17.75$ nats—74% below the naive $69.31$-nat state-counting guess.</figcaption>
+								<figcaption class="fig-cap"><span class="fig-n">Figure 2.</span> Same woodwork, different writing. On the left, keeping the tree shapes identical while changing identical 2s to distinct primes $2,3,5,7$ lifts root-cut entanglement from $1.055$ to $2.522$ nats. On the right, at $k = 100$ distinct primes, Catalan odds bottleneck entanglement down to $17.75$ nats, 74% below the naive $69.31$-nat state-counting guess.</figcaption>
 							</figure>
 
 							<p>Now give every one of a hundred disks a different prime. You have more than $10^{30}$ possible left products. Give them all equal odds and you'd have 69.31 nats. We get just 17.75. Where did the rest go?</p>
@@ -321,7 +321,7 @@
 
 							<p>Approach a zero of $\zeta$ on the critical line. The real part of the first logarithm plunges toward <strong>minus</strong> infinity. Our target is going to <strong>plus</strong> infinity. At half of either of our two zeros it's the <em>second</em> logarithm that sees the zero, and the little minus sign in front turns the plunge around.</p>
 
-							<p>That sign is enough to suggest where to look. Connecting a particular starting point to a particular endpoint takes more work. With Arb interval arithmetic we covered each path with a chain of adjoining rectangles—1,388 on the lower path and 381 on the upper one. In each rectangle we bound the curve between the points we could plot. That certifies both connections, including the crossings. The signs rule out a finite endpoint anywhere on the critical line as the target goes to infinity. The two paths show you can cross it all the same.</p>
+							<p>That sign is enough to suggest where to look. Connecting a particular starting point to a particular endpoint takes more work. With Arb interval arithmetic we covered each path with a chain of adjoining rectangles: 1,388 on the lower path and 381 on the upper one. In each rectangle we bound the curve between the points we could plot. That certifies both connections, including the crossings. The signs rule out a finite endpoint anywhere on the critical line as the target goes to infinity. The two paths show you can cross it all the same.</p>
 
 							<figure class="fig">
 								<img src="img/note/catalan/paper_fig3_branch_cuts_poles.png" alt="Paper Figure 3: Full complex-plane map of certified and candidate branch-cut paths alongside principal-branch vertical pole density and onset staircase." loading="lazy">
@@ -356,7 +356,7 @@
 
 							<figure class="fig">
 								<img src="img/note/catalan/05_airy_unification_53deg.png" alt="Feynman loop corrections and string-price depth redshift collapsing onto the universal Airy profile -Ai'(X)/Ai(X) on the real axis, then diverging by 52.89 degrees around a complex fold." loading="lazy">
-								<figcaption class="fig-cap"><span class="fig-n">Figure 8.</span> Two different worlds, one universal Airy curve—then a $53^\circ$ split. On the real axis, Feynman loops ($Z_N$) and depth-redshift string pricing ($G(s,z)$) collapse onto $-\mathrm{Ai}'(X)/\mathrm{Ai}(X)$. Around the complex fold $s_0 \approx 0.754 + 7.767i$, cube-root scaling divides the complex phase by three, splitting their escape directions by $52.89^\circ$.</figcaption>
+								<figcaption class="fig-cap"><span class="fig-n">Figure 8.</span> Two different worlds, one universal Airy curve, then a $53^\circ$ split. On the real axis, Feynman loops ($Z_N$) and depth-redshift string pricing ($G(s,z)$) collapse onto $-\mathrm{Ai}'(X)/\mathrm{Ai}(X)$. Around the complex fold $s_0 \approx 0.754 + 7.767i$, cube-root scaling divides the complex phase by three, splitting their escape directions by $52.89^\circ$.</figcaption>
 							</figure>
 
 							<p>The common curve is the logarithmic derivative of the Airy function, the ratio of its slope to its height. Where the Airy function first crosses zero, its slope is still finite and nonzero. Dividing by that vanishing height gives you a pole. How does a function that's perfectly smooth manage to follow that curve?</p>
@@ -411,15 +411,15 @@
 
 							<figure class="fig">
 								<img src="img/note/catalan/07_why_it_matters_map.png" alt="Hub-and-spoke summary map showing the Catalan fold Z = P + Z^2 at P = 1/4 unifying Quantum Information, Quantum Dynamics, Number Theory, and Universal Criticality, backed by 254 Lean 4 theorems and 1,769 Arb boxes." loading="lazy">
-								<figcaption class="fig-cap"><span class="fig-n">Figure 10.</span> One Catalan fold ($Z = P + Z^2$ at $P = 1/4$) unifies four separate regimes across quantum physics, dynamics, number theory, and universal criticality—each backed by open, machine-checkable verification.</figcaption>
+								<figcaption class="fig-cap"><span class="fig-n">Figure 10.</span> One Catalan fold ($Z = P + Z^2$ at $P = 1/4$) unifies four separate regimes across quantum physics, dynamics, number theory, and universal criticality, each backed by open, machine-checkable verification.</figcaption>
 							</figure>
 
 							<p>Four reasons stand out:</p>
 
 							<ol style="margin-left: 20px; margin-bottom: 22px; line-height: 1.75;">
-								<li style="margin-bottom: 10px;"><strong>Counting states can badly mislead you about quantum entanglement.</strong> In quantum many-body physics and tensor networks, we are used to two extremes: <em>area laws</em> (entanglement stays bounded as the system grows) and <em>volume laws</em> (entanglement grows linearly with system size). Here, a single combinatorial geometry—the Catalan tree—produces an <strong>exact, species-controlled transition</strong> from a strict area law (all identical primes, capped at $3.36$ nats forever) to an exact <strong>square-root critical law</strong> ($\sqrt{\pi k}$ for distinct primes), even when $2^k-2$ Schmidt channels are open. It is a clean, solvable proof that the <em>assembly geometry</em> of a composite system can bottleneck quantum information far more severely than naive state counting predicts.</li>
-								<li style="margin-bottom: 10px;"><strong>One tiny quadratic fold unifies four separate worlds.</strong> The exact same square-root pinch ($Z = P + Z^2$ at $P = 1/4$) simultaneously controls quantum entanglement scaling, quantum relaxation and symmetry collapse onto bushes, certified analytic trails crossing Riemann's critical line to $\rho_1/2$ and $\rho_2/2$, and universal Airy criticality—the very same $\mathrm{Ai}'/\mathrm{Ai}$ universality that appears at the soft edges of random matrices and KPZ growth models. Even better, the paper pinpoints <strong>exactly where that universality breaks</strong>: at the first subleading order on the real axis, and by a dramatic $52.89^\circ$ geometric split in the complex plane.</li>
-								<li style="margin-bottom: 10px;"><strong>Restoring the memory that arithmetic erases turns the integers into a live physics laboratory.</strong> Every textbook teaches that multiplication forgets its own history: $2 \times 8$ and $4 \times 4$ both vanish into 16. Keeping that assembly history doesn't merely decorate arithmetic—it exposes an underlying critical geometry where prime factorizations behave like quantum species, tree depth behaves like gravitational redshift, and the zeros of the Riemann zeta function appear naturally on the far side of a phase transition.</li>
+								<li style="margin-bottom: 10px;"><strong>Counting states can badly mislead you about quantum entanglement.</strong> In quantum many-body physics and tensor networks, we are used to two extremes: <em>area laws</em> (entanglement stays bounded as the system grows) and <em>volume laws</em> (entanglement grows linearly with system size). Here, a single combinatorial geometry (the Catalan tree) produces an <strong>exact, species-controlled transition</strong> from a strict area law (all identical primes, capped at $3.36$ nats forever) to an exact <strong>square-root critical law</strong> ($\sqrt{\pi k}$ for distinct primes), even when $2^k-2$ Schmidt channels are open. It is a clean, solvable proof that the <em>assembly geometry</em> of a composite system can bottleneck quantum information far more severely than naive state counting predicts.</li>
+								<li style="margin-bottom: 10px;"><strong>One tiny quadratic fold unifies four separate worlds.</strong> The exact same square-root pinch ($Z = P + Z^2$ at $P = 1/4$) simultaneously controls quantum entanglement scaling, quantum relaxation and symmetry collapse onto bushes, certified analytic trails crossing Riemann's critical line to $\rho_1/2$ and $\rho_2/2$, and universal Airy criticality: the very same $\mathrm{Ai}'/\mathrm{Ai}$ universality that appears at the soft edges of random matrices and KPZ growth models. Even better, the paper pinpoints <strong>exactly where that universality breaks</strong>: at the first subleading order on the real axis, and by a dramatic $52.89^\circ$ geometric split in the complex plane.</li>
+								<li style="margin-bottom: 10px;"><strong>Restoring the memory that arithmetic erases turns the integers into a live physics laboratory.</strong> Every textbook teaches that multiplication forgets its own history: $2 \times 8$ and $4 \times 4$ both vanish into 16. Keeping that assembly history doesn't merely decorate arithmetic. It exposes an underlying critical geometry where prime factorizations behave like quantum species, tree depth behaves like gravitational redshift, and the zeros of the Riemann zeta function appear naturally on the far side of a phase transition.</li>
 								<li style="margin-bottom: 10px;"><strong>A new bar for open, machine-checkable theoretical physics.</strong> It is easy to be fooled by a smooth numerical curve from a million-state calculation (our own Section 2 shows how a $k \le 9$ spectral fit looked linear until bushes up to $k=22$ revealed the drift). That's why every pillar of this work is openly auditable: <strong>254 machine-checked zero-<code>sorry</code> Lean 4 theorems</strong> (plus nine private helpers), <strong>1,769 Arb interval-arithmetic boxes</strong> rigorously certifying the paths across $\operatorname{Re} s = 1/2$, and <strong>54 exact rational Schur gaps</strong> isolated to $10^{-35}$.</li>
 							</ol>
 
@@ -431,11 +431,11 @@
 
 							<p>There's one loose end we can settle without any of that machinery. I owe you a fair bet.</p>
 
-							<p>Lay the five cards back on the bench. Your balanced mobile used eight inches of thread. Each of my four used nine. Set the string price to $z=2$. Every extra inch carrying a 2 now multiplies a card's statistical weight by $2^{-2}$, or a quarter—which means your shorter balanced mobile earns <strong>$4\times$ the weight</strong>.</p>
+							<p>Lay the five cards back on the bench. Your balanced mobile used eight inches of thread. Each of my four used nine. Set the string price to $z=2$. Every extra inch carrying a 2 now multiplies a card's statistical weight by $2^{-2}$, or a quarter, which means your shorter balanced mobile earns <strong>$4\times$ the weight</strong>.</p>
 
 							<figure class="fig">
 								<img src="img/note/catalan/06_fair_bet_payoff.png" alt="Before and after deck showing how setting string price z = 2 weights the 8-inch balanced 4x4 card 4x heavier than each 9-inch lopsided card, turning crooked 80/20 odds into an exact 50/50 fair bet." loading="lazy">
-								<figcaption class="fig-cap"><span class="fig-n">Figure 11.</span> Setting the string price to $z = 2$ gives the 8-inch balanced mobile $2^2 = 4\times$ the statistical weight of each 9-inch lopsided mobile—turning crooked 4-to-1 odds into an exact 4-to-4 fair bet.</figcaption>
+								<figcaption class="fig-cap"><span class="fig-n">Figure 11.</span> Setting the string price to $z = 2$ gives the 8-inch balanced mobile $2^2 = 4\times$ the statistical weight of each 9-inch lopsided mobile, turning crooked 4-to-1 odds into an exact 4-to-4 fair bet.</figcaption>
 							</figure>
 
 							<figure class="fig">
@@ -445,7 +445,7 @@
 										<div id="betMeBar" class="bet-bar-me" style="width: 80%;">Me (2×8 or 8×2): 80.0%</div>
 										<div id="betYouBar" class="bet-bar-you" style="width: 20%;">You (4×4): 20.0%</div>
 									</div>
-									<div id="betStatus" class="bet-status">Weight ratio — You: 1.00× vs. Me: 4.00× (crooked 4-to-1 odds)</div>
+									<div id="betStatus" class="bet-status">Weight ratio: You 1.00× vs. Me 4.00× (crooked 4-to-1 odds)</div>
 									<div class="anim-controls">
 										<label>string price $z$ <input id="betZ" type="range" min="0" max="3" step="0.05" value="0"></label>
 										<output id="betZv">z = 0.00</output>
@@ -453,7 +453,7 @@
 										<button id="betSet2" type="button">z = 2 (fair!)</button>
 									</div>
 								</div>
-								<figcaption class="fig-cap"><span class="fig-n">Figure 12.</span> <span class="fig-live">live</span> Your balanced card is 1 inch shorter than each of my four lopsided cards, so its relative weight grows by $2^z$. Your win probability is $\frac{1}{1 + 4\cdot 2^{-z}}$—hitting an exact 50/50 fair bet at $z = 2$.</figcaption>
+								<figcaption class="fig-cap"><span class="fig-n">Figure 12.</span> <span class="fig-live">live</span> Your balanced card is 1 inch shorter than each of my four lopsided cards, so its relative weight grows by $2^z$. Your win probability is $\frac{1}{1 + 4\cdot 2^{-z}}$, hitting an exact 50/50 fair bet at $z = 2$.</figcaption>
 							</figure>
 
 							<p>So let's make the new deck. Keep my four cards. Give yourself four copies of the one with $4\times4$. Shuffle and draw.</p>
@@ -512,7 +512,7 @@
 			var note = Math.abs(z - 2.0) < 0.025
 				? 'EXACT FAIR BET (4-to-4)!'
 				: (pYou < 0.5 ? 'still tilted in my favor' : 'now tilted in your favor!');
-			status.textContent = 'Relative weight \u2014 Your 4\u00D74 card: ' + bonus.toFixed(2) + '\u00D7 vs. my 4 cards: 4.00\u00D7  (' + note + ')';
+			status.textContent = 'Relative weight: Your 4\u00D74 card ' + bonus.toFixed(2) + '\u00D7 vs. my 4 cards 4.00\u00D7 (' + note + ')';
 		}
 
 		slider.addEventListener('input', function () { update(parseFloat(slider.value)); });
